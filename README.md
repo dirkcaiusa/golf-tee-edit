@@ -23,6 +23,14 @@ Agent 需要能够读取本地视频、查看视频帧、执行命令并保存�
 
 ## 安装与调用
 
+也可通过通用 `skills` CLI 安装（需要 Node.js 22.20 或更新版本）：
+
+```bash
+npx skills add dirkcaiusa/golf-tee-edit --skill golf-tee-edit
+```
+
+命令会让你选择安装到哪个 Agent。仅查看仓库中的技能可用 `npx skills add dirkcaiusa/golf-tee-edit --list`。CLI 能发现并安装此仓库，不代表 skills.sh 排行榜已经收录；榜单按实际安装数据更新。
+
 下载 [Releases](https://github.com/dirkcaiusa/golf-tee-edit/releases) 的标准技能包，解压出 `golf-tee-edit` 文件夹，放入所用 Agent 的 skills 目录。例如：
 
 - Codex：`~/.codex/skills/golf-tee-edit/`
