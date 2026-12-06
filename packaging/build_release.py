@@ -21,6 +21,10 @@ NAME = BASE["name"]
 VERSION = BASE["metadata"]["version"]
 ZH = "高尔夫开球剪辑"
 EN = "Golf Tee Edit"
+DESCRIPTION_ZH = (
+    "剪辑高尔夫开球原片或开球集锦：按拍摄时间整理，去掉空挥，保留正式准备到完整收杆；"
+    "制作原色原声版本和跟随球位的飞行轨迹。用于高尔夫开球精剪、球轨迹优化及后续同类视频制作。"
+)
 DESCRIPTION_EN = (
     "Trim real golf tee shots, remove practice swings and render a fading white "
     "ball trail while preserving the original look and sound. Requires visual "
@@ -43,11 +47,13 @@ def main():
     checksums = []
     for target in ("standard", "workbuddy", "skillhub", "doubao", "doubao-skill"):
         meta = copy.deepcopy(BASE)
+        if target != "standard":
+            meta["description"] = DESCRIPTION_ZH
         prefix = f"{NAME}/"
         if target == "workbuddy":
             meta.update(
                 display_name=ZH, display_name_en=EN,
-                description_zh=BASE["description"], description_en=DESCRIPTION_EN,
+                description_zh=DESCRIPTION_ZH, description_en=DESCRIPTION_EN,
                 version=VERSION, author=BASE["metadata"]["author"],
                 examples_zh=PROMPTS[:3], examples_en=[
                     "Sort these golf tee-shot videos by capture time and check duplicates and shot count.",
@@ -65,7 +71,7 @@ def main():
             )
         elif target in ("doubao", "doubao-skill"):
             prefix = f"skills/{NAME}/" if target == "doubao" else ""
-            meta["metadata"].update(display_name=ZH, display_description=BASE["description"])
+            meta["metadata"].update(display_name=ZH, display_description=DESCRIPTION_ZH)
             if target == "doubao-skill":
                 meta["metadata"]["icon"] = "./assets/icon.png"
 

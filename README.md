@@ -2,6 +2,8 @@
 
 作者 **dirkcaiusa** · **0.1 初版（0.1.0）** · [MIT](LICENSE)
 
+[English guide](#english) · [中文说明](#能做什么)
+
 把高尔夫开球原片整理成原色原声的集锦：按拍摄时间排序、去掉空挥、保留正式起杆前约一秒到完整收杆，并可合成白色渐隐短尾轨迹。
 
 **这是给 Agent 使用的工作流程与本地工具包，不是开箱即用的自动球追踪模型。** 实际击球识别和轨迹坐标需要视觉审查。首次使用建议从 1–2 杆样片开始。
@@ -69,4 +71,85 @@ GitHub Release 可下载不代表腾讯或豆包市场已审核上架；市场�
 
 ## English
 
-Golf Tee Edit is an Agent Skill for trimming real golf tee shots and rendering a short, fading white ball trail while preserving the original look and sound. It requires frame-by-frame visual review; no automatic ball detector is bundled. The included Swift rendering pipeline targets macOS and upright, constant-integer-frame-rate BT.2020 HLG footage. See [SKILL.md](SKILL.md) and [rendering instructions](references/rendering.md) for the workflow and limitations.
+**Golf Tee Edit 0.1 · package version 0.1.0 · by dirkcaiusa · [MIT license](LICENSE)**
+
+Turn long golf tee-shot recordings into an edit that keeps the real swings, their full finishes and the original on-course sound. Export a clean version and, if wanted, a matching version with a short, fading white ball trail.
+
+This is an **agent workflow and local toolset**, not an unattended video editor or an automatic ball-tracking model. An agent with vision capabilities or a human must review the footage and supply verified edit points and tracking coordinates. Start with one or two shots to check that the tools fit your material.
+
+### What the edit includes
+
+- Capture-time ordering, checks for duplicate shots and removal of practice swings and waiting.
+- About **one second before the real takeaway through the full finish**, adjusted to each shot.
+- Original framing, playback speed, colors and location audio. Filters, music, titles and progress graphics are optional requests, not defaults.
+- An optional **style C white trail** with a subtle dark edge and approximately **0.45 seconds of fading history**. Its head follows the visible ball center.
+- Short-term estimation after tracking is lost **only when you permit it**. The working record distinguishes observed and predicted positions; tracking returns to observed positions when the ball reappears. Without permission, the trail ends and fades at the last reliable position.
+- Technical export checks and a visual/listening review of shot selection, full finishes, colors, ball positions and impact sound.
+
+There is no fixed shot count or assumed course layout. Predicted flight is not a distance measurement or proof of where the ball landed. The skill does not promise viral reach, a particular completion rate or a two-second exit-rate target.
+
+### Install and start
+
+From AgentSkill, use the install command shown on the listing:
+
+```text
+/learn @dirkcaiusa/golf-tee-edit
+```
+
+Alternatively, use the `skills` CLI with Node.js 22.20 or newer and select your target agent:
+
+```bash
+npx skills add dirkcaiusa/golf-tee-edit --skill golf-tee-edit
+```
+
+You can also download the standard package from [GitHub Releases](https://github.com/dirkcaiusa/golf-tee-edit/releases), extract the `golf-tee-edit` folder into your host's skills directory, then reload its skill discovery. For example, Codex can use `~/.codex/skills/golf-tee-edit/`. Installation alone does not establish that a host can read videos, inspect frames or execute the local tools.
+
+Provide the actual paths to your footage and an output directory. For example:
+
+> Use golf-tee-edit on the videos in `/path/to/tee-shot-footage`. Sort them by capture time, remove practice swings, and keep roughly one second before the real takeaway through each full finish. Preserve the original colors and sound. Export clean and fading-white-trail versions to `/path/to/output`. Stop the trail when the ball is no longer visible; do not estimate unseen flight.
+
+To allow a short extension, add:
+
+> After the ball becomes untrackable, you may estimate briefly from its prior motion. Resume observed tracking if it reappears. Keep observed and predicted points separate in the working record. Do not infer a landing point or shot distance.
+
+### Example requests and expected behavior
+
+These are evaluation scenarios, not a claim that every scenario has passed in every host.
+
+| Request | Expected behavior |
+| --- | --- |
+| “Sort these tee shots by capture time and check for duplicates.” | Read embedded media timestamps, verify the scenes and count the actual shots. Do not rely on filenames alone. |
+| “Remove the practice swings and keep the complete finishes.” | Confirm the ball leaves the tee; retain about one second of preparation before takeaway and each full finish. |
+| “Export clean and white-trail versions.” | Use matching edit points and preserve source color and sound in both versions. |
+| “Stop the trail when you cannot see the ball.” | End at the last reliable position and fade; do not invent the rest of the flight. |
+| “You may estimate briefly after the ball disappears.” | Estimate only after loss, record predicted points and resume observed tracking when possible. |
+| “Check whether these SDR clips work with the bundled renderer.” | Explain the HLG-only rendering constraint and choose a suitable alternative; never relabel SDR as HDR. |
+| “Check the finished video's frames, colors and sound sync.” | Perform technical checks and identify the visual and listening checks that still require review. |
+| “Edit my tee shots,” with no footage supplied. | Ask for the source paths; do not fabricate videos, tracking data or results. |
+
+### Requirements and supported footage
+
+| Component | Requirement |
+| --- | --- |
+| Agent host | Access to the chosen local files, video-frame inspection, command execution and permission to save outputs. |
+| Swift cutting and rendering tools | macOS with Xcode Command Line Tools; they use AVFoundation, CoreGraphics and VideoToolbox. |
+| Audio and export verification | Python 3, FFmpeg/ffprobe, NumPy and SciPy. |
+| Bundled trail renderer | Upright **BT.2020 HLG** footage at a **constant integer frame rate**; outputs **10-bit HEVC**. |
+
+SDR, PQ, variable frame rates, fractional rates such as 29.97 fps, mixed orientation or incompatible clip properties require an appropriate alternative workflow. Windows and Linux users can apply the editing and tracking instructions, but cannot directly run the bundled macOS Swift pipeline. The scripts do not automatically create edit-point or tracking JSON; those inputs must be checked against the footage first.
+
+Read the [English skill instructions](SKILL.md#english) for the workflow. Detailed coordinate schemas and executable commands are in the [rendering reference](references/rendering.md) (Chinese).
+
+### Validation and limitations
+
+The recorded technical checks on **6 December 2026** included compiling both Swift tools and running a synthetic HLG sample through cutting, trail rendering, audio muxing and export verification. The 960×540, 60 fps test produced 50 frames of 10-bit HEVC; decoding, frame counts, presentation timestamps and HLG color metadata passed.
+
+That sample was **silent**, so its audio result does not verify real impact-sound synchronization. Its manually specified trail tested rendering and timing, not automatic ball-detection accuracy. Full end-to-end tests inside WorkBuddy and Doubao were **not executed**. Real shot selection, ball tracking, occlusion recovery, perceived color and impact sound still need review with the actual host and footage. See the [evaluation record](EVALUATION.md) for the original evidence and remaining checks.
+
+### Privacy and licensing
+
+The bundled scripts read the selected local videos and JSON inputs and write local outputs and intermediate files. They contain no cloud upload, telemetry, account registration or API-key collection. This does not imply that the agent host is offline: its handling of files, screenshots, prompts and logs depends on its own configuration and policies.
+
+Source files stay in their original location. Outputs and intermediate files remain in the chosen work directory until you remove them. You do not need to send private footage or credentials to the author. See the [privacy notice](PRIVACY.md); keep sensitive material out of public GitHub issues.
+
+The skill is released under **MIT**, allowing reuse, modification and commercial use while retaining the copyright and license notice. Author: **dirkcaiusa**. A GitHub release or installation does not imply that every marketplace has approved the listing.

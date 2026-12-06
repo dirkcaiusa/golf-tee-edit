@@ -1,6 +1,9 @@
 ---
 name: golf-tee-edit
-description: 剪辑高尔夫开球原片或开球集锦：按拍摄时间整理，去掉空挥，保留正式准备到完整收杆；制作原色原声版本和跟随球位的飞行轨迹。用于高尔夫开球精剪、球轨迹优化及后续同类视频制作。
+description: >-
+  Edit golf tee-shot videos: sort by capture time, remove practice swings, keep setup
+  through the full finish, and export clean and fading ball-trail versions with visual
+  review. 高尔夫开球精剪：按拍摄时间整理，去空挥，保留正式准备至完整收杆；输出原色原声与白色渐隐短尾轨迹版，需逐帧复核。
 license: MIT
 metadata:
   author: dirkcaiusa
@@ -9,7 +12,9 @@ metadata:
   compatibility: 需要能读取本地视频、逐帧审查并执行命令的 Agent。附带 Swift 渲染脚本仅适用于 macOS；需要 Xcode Command Line Tools、FFmpeg、Python 3、NumPy 和 SciPy。
 ---
 
-# 高尔夫开球剪辑
+# Golf Tee Edit · 高尔夫开球剪辑
+
+[English instructions](#english) · [中文说明](#默认剪法)
 
 把用户提供的原片剪成可交付的开球集锦。默认风格为**原色原声 + C 版白色渐隐短尾**；用户当次要求和已经确认的偏好优先。
 
@@ -45,3 +50,42 @@ metadata:
 工具的输入、调用方法和支持范围见 [渲染与文件约定](references/rendering.md)。脚本不支持的素材使用合适的剪辑器或针对性转换流程，先验证颜色和时序再继续，不能靠改标签绕过检查。
 
 如果用户另行要求抖音/TikTok 热门样式或传播优化，再研究当前可访问的真实案例并注明来源。访问受限时区分官方样式参考与已核实的热门作品。不把“2 秒跳出率低于 30%”当作剪辑能够保证的结果；标题、音乐和其他包装以用户要求为准。
+
+## English
+
+Turn the user's golf tee-shot footage into a finished edit, with an optional ball trail. The default is **original framing, speed, color and on-course sound**, plus a **short, fading white trail (style C)**. Follow the user's current choices when they differ from these defaults.
+
+This skill provides editing instructions, visual review criteria and local rendering tools. **It does not include an automatic ball detector.** An agent with vision capabilities or a human must verify the actual shots, edit points and ball coordinates. Confirm access to the footage, video frames and required local tools before editing. If inputs or permissions are missing, request the specific missing item; do not invent footage, tracking data or successful results.
+
+### Editing and tracking rules
+
+- Order shots by embedded capture time and verify the sequence visually. Filenames and filesystem modification times are supporting clues, not reliable capture timestamps. Check duplicate shots and previously edited compilations; matching hashes identify identical files, not every duplicate scene.
+- Remove practice swings, walking, waiting and duplicate footage. Keep approximately **one second before the real takeaway through the full finish**, with the golfer settled. Choose each endpoint from the footage instead of forcing every shot to the same length. Do not assume a fixed shot count or invent hole numbers.
+- Preserve the original composition, playback speed, colors and location audio. Do not add filters, grading, music, titles, progress bars or loudness normalization by default.
+- By default, deliver a clean version and a matching trail version; deliver only one if requested. Style C uses a white trail with a subtle dark edge and about **0.45 seconds of fading history**.
+- Review the entire visible flight frame by frame. Keep the trail head on the visible ball center. Only estimate after the ball becomes occluded, leaves the frame or cannot be identified reliably, and only with the user's permission. Resume observed tracking when it reappears. Otherwise, end and fade the trail at the last reliable position.
+- Record `observed`, `manual_observed` or `predicted` for each tracking point. Whether estimated sections receive an on-screen label follows the user's preference; never describe predicted coordinates as measured flight or a verified landing point.
+
+### Workflow and tool selection
+
+1. **Inspect the sources.** Use `ffprobe` to check capture time, duration, frame rate, dimensions, rotation, color metadata and audio. Resolve ambiguities that affect ordering or shot count. Read [editing and tracking checks](references/editing-and-tracking.md) when selecting clips and verifying ball positions.
+2. **Find the real strike.** Use contact sheets to locate candidates, then inspect frames around impact. The ball leaving the tee is the main evidence; impact sound, debris and club motion are supporting evidence. Save the takeaway, impact and full-finish evidence with each clip's edit points.
+3. **Build the clean master first.** Handle mixed orientation, frame rates or color spaces with a suitable workflow. Never relabel SDR as HDR. For supported macOS HLG footage, follow the input schemas and commands in [rendering instructions](references/rendering.md).
+4. **Verify the trail.** Treat detector output as candidate coordinates. Check ball centers, bright highlights, the tree line, hats, club occlusions and recovery after loss. Render from the verified tracking record, not a guessed full-flight curve.
+5. **Render and preserve the audio.** Validate one or two shots before processing the full batch. Concatenate precisely trimmed PCM from the sources, encode the combined audio once, then mux it; encoding every segment to AAC separately can accumulate delays.
+6. **Check and deliver.** Review practice-swing removal, setup timing, full finishes, color, trail placement and impact sound. Run technical checks for full-file decoding, frame counts, duration, timestamps, color metadata and audio alignment. Provide playable output paths, actual durations and version labels. Publishing or uploading requires a separate user request.
+
+The bundled toolchain has these roles:
+
+| Tool | Purpose and limits |
+| --- | --- |
+| `scripts/native_cut.swift` | Native macOS HEVC picture cuts for compatible clips with matching frame rate, geometry and color space; audio is handled separately. |
+| `scripts/render_c.swift` | Composites style C onto upright BT.2020 HLG footage at a constant integer frame rate, producing 10-bit HEVC. It renders supplied coordinates; it does not detect the ball. |
+| `scripts/finish_audio.py` | Trims and joins source PCM, encodes the combined audio once and muxes the result. |
+| `scripts/verify_export.py` | Checks decoding, frames, color metadata, cut-boundary image differences and per-shot audio alignment. It does not replace visual or listening review. |
+
+The Swift pipeline requires **macOS and Xcode Command Line Tools**. Audio and verification require **Python 3, FFmpeg/ffprobe, NumPy and SciPy**. SDR, PQ, variable frame rates, fractional rates such as 29.97 fps, or footage that has not been made upright need a suitable alternative workflow; do not force them through the HLG renderer by changing metadata.
+
+The scripts do not upload media or collect account credentials. The host agent may process files according to its own configuration. See the [English user guide](README.md#english) for example requests, privacy boundaries and the actual validation scope.
+
+If the user separately asks for TikTok or Douyin styling or retention optimization, research accessible current examples and distinguish verified popular posts from general style references. No edit can guarantee virality or a two-second exit rate below 30%.
