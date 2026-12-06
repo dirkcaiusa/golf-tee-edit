@@ -1,9 +1,6 @@
 ---
 name: golf-tee-edit
-description: >-
-  Edit golf tee-shot videos: sort by capture time, remove practice swings, keep setup
-  through the full finish, and export clean and fading ball-trail versions with visual
-  review. 高尔夫开球精剪：按拍摄时间整理，去空挥，保留正式准备至完整收杆；输出原色原声与白色渐隐短尾轨迹版，需逐帧复核。
+description: Sort and edit golf tee-shot videos, remove practice swings, keep setup through the full finish, and export clean and fading ball-trail versions with visual review. 高尔夫开球精剪：按拍摄时间整理，去空挥，保留正式准备至完整收杆；输出原色原声与白色渐隐短尾轨迹版，需逐帧复核。
 license: MIT
 metadata:
   author: dirkcaiusa
