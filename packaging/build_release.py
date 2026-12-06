@@ -70,6 +70,8 @@ def main():
                 meta["metadata"]["icon"] = "./assets/icon.png"
 
         contents = {prefix + name: (ROOT / name).read_bytes() for name in FILES}
+        if target == "skillhub":
+            contents[prefix + "LICENSE.md"] = contents.pop(prefix + "LICENSE")
         if target != "standard":
             contents[prefix + "SKILL.md"] = (
                 "---\n" + yaml.safe_dump(meta, allow_unicode=True, sort_keys=False)
