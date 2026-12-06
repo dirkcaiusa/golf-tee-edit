@@ -59,7 +59,9 @@ npx skills add dirkcaiusa/golf-tee-edit --skill golf-tee-edit
 
 不同市场对清单字段和目录结构要求不同；发布产物由 `packaging/build_release.py` 生成，标准技能正文和渲染脚本共用同一来源。
 
-构建需要 Python 3 和 PyYAML；在仓库根目录运行 `python3 packaging/build_release.py`，输出位于 `dist/`。发布包分别标为 `standard`、`workbuddy`、`skillhub` 和 `doubao`，并附 SHA-256 校验文件。豆包包内为标准插件清单和业务 Skill，限定桌面端可见；没有附加远程服务。
+构建需要 Python 3 和 PyYAML；在仓库根目录运行 `python3 packaging/build_release.py`，输出位于 `dist/`。发布包分别标为 `standard`、`workbuddy`、`skillhub`、`doubao` 和 `doubao-skill`，并附 SHA-256 校验文件。
+
+豆包「公开技能 → 创建技能」使用 `doubao-skill` 包，`SKILL.md` 直接位于 ZIP 根目录。`doubao` 包则用于标准插件入口，内含插件清单和业务 Skill，限定桌面端可见；没有附加远程服务。两个入口的包结构不同，按实际上传页面选择。
 
 实际检查结果和待验证项见 [评测记录](EVALUATION.md)，本地文件处理方式见 [隐私说明](PRIVACY.md)。
 

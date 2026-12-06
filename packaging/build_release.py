@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build four marketplace layouts from the same reviewed skill sources."""
+"""Build marketplace layouts from the same reviewed skill sources."""
 import copy
 import hashlib
 import json
@@ -41,7 +41,7 @@ def main():
     out = ROOT / "dist"
     out.mkdir(exist_ok=True)
     checksums = []
-    for target in ("standard", "workbuddy", "skillhub", "doubao"):
+    for target in ("standard", "workbuddy", "skillhub", "doubao", "doubao-skill"):
         meta = copy.deepcopy(BASE)
         prefix = f"{NAME}/"
         if target == "workbuddy":
@@ -50,8 +50,9 @@ def main():
                 description_zh=BASE["description"], description_en=DESCRIPTION_EN,
                 version=VERSION, author=BASE["metadata"]["author"],
                 examples_zh=PROMPTS[:3], examples_en=[
-                    "Trim these golf tee shots and preserve the original look and sound.",
-                    "Export a clean version and a short white ball-trail version.",
+                    "Sort these golf tee-shot videos by capture time and check duplicates and shot count.",
+                    "Remove practice swings; keep roughly one second before takeaway through the full finish, preserving the original look and sound.",
+                    "Export a clean version and a fading short white ball-trail version.",
                 ],
             )
         elif target == "skillhub":
@@ -62,9 +63,11 @@ def main():
                 tags=["golf", "video-editing", "macos"],
                 homepage=BASE["metadata"]["homepage"],
             )
-        elif target == "doubao":
-            prefix = f"skills/{NAME}/"
+        elif target in ("doubao", "doubao-skill"):
+            prefix = f"skills/{NAME}/" if target == "doubao" else ""
             meta["metadata"].update(display_name=ZH, display_description=BASE["description"])
+            if target == "doubao-skill":
+                meta["metadata"]["icon"] = "./assets/icon.png"
 
         contents = {prefix + name: (ROOT / name).read_bytes() for name in FILES}
         if target != "standard":
@@ -72,7 +75,9 @@ def main():
                 "---\n" + yaml.safe_dump(meta, allow_unicode=True, sort_keys=False)
                 + "---" + body
             ).encode()
-        if target == "doubao":
+        if target == "doubao-skill":
+            contents["assets/icon.png"] = (ROOT / "packaging/icon.png").read_bytes()
+        elif target == "doubao":
             manifest = json.loads((ROOT / "packaging/doubao/plugin.json").read_text())
             if manifest["name"] != NAME or manifest["version"] != VERSION:
                 raise ValueError("Doubao manifest name/version differs from SKILL.md")
