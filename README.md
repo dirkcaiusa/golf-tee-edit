@@ -1,16 +1,27 @@
-# Golf Tee Edit · 高尔夫开球剪辑
+# Golf Tee Edit · 高尔夫开球与整洞剪辑
 
-作者 **dirkcaiusa** · **0.1 初版（0.1.0）** · [MIT](LICENSE)
+作者 **dirkcaiusa** · **0.2.0** · [MIT](LICENSE)
 
 [English guide](#english) · [中文说明](#能做什么)
 
 把高尔夫开球原片整理成原色原声的集锦：按拍摄时间排序、去掉空挥、保留正式起杆前约一秒到完整收杆，并可合成白色渐隐短尾轨迹。
+
+**0.2.0 新增完整洞与多洞剪辑、辅助自动分洞及记分卡渲染。** Agent 先核对正式击球与场景，工具再按拍摄时间和击球事件分组，生成剪辑清单与章节；长推保留到结果，成绩按已确认的信息显示。详见 [整洞指南](references/full-hole-editing.md)、[分洞与记分卡](references/scorecards-and-grouping.md)。
+
+## 实拍样式展示
+
+| 原色无轨迹 | C 白色短尾 + 记分卡 | 免推后的最终成绩 |
+| --- | --- | --- |
+| ![原色无轨迹](assets/examples/clean-shot.jpg) | ![C 短尾与记分卡](assets/examples/style-c-scorecard.jpg) | ![免推五杆加一](assets/examples/conceded-bogey.jpg) |
+
+同一洞的真实截图，前两张为同一帧；仅发布截图。该洞四次实拍击球，用户确认最后给推，最终 **Par 4 · 5 杆 · +1**。网页截图采用 SDR/sRGB 预览，成片保持原色 HLG。查看[样式说明与调用示例](references/styles.md)。
 
 **这是给 Agent 使用的工作流程与本地工具包，不是开箱即用的自动球追踪模型。** 实际击球识别和轨迹坐标需要视觉审查。首次使用建议从 1–2 杆样片开始。
 
 ## 能做什么
 
 - 核对拍摄时间、重复片段、真正击球和完整收杆，适应不同杆数及文件命名。
+- 单洞/多洞按真实顺序衔接开球、攻果岭、短杆、推杆；保留漏拍和未知成绩，选择性添加记分信息。
 - 输出无轨迹版和 C 版白色短尾，默认保留原构图、原速、原色和现场声音。
 - 球可见时紧跟实测球位；用户允许时，丢失后根据既有运动估计，并在工作记录中区分实测和估计。
 - 合并原始音频后一次编码，检查帧数、时序、色彩标签、切点背景与逐杆声音同步。
@@ -47,15 +58,19 @@ npx skills add dirkcaiusa/golf-tee-edit --skill golf-tee-edit
 
 > 球看不清后允许按此前运动短时估计，重新看见球后恢复实测跟踪，并保留逐帧状态记录。
 
-具体步骤见 [SKILL.md](SKILL.md)，坐标与剪辑点约定、编译和运行命令见 [渲染说明](references/rendering.md)。脚本不会自动生成剪辑点或跟踪点；输入 JSON 必须先根据实际素材核实。
+具体步骤见 [SKILL.md](SKILL.md)，坐标与剪辑点约定、编译和运行命令见 [渲染说明](references/rendering.md)。脚本不会从画面自动识别剪辑点或球位；计划器只展开已根据素材核实的切点，跟踪坐标仍需视觉核对。
 
-## 0.1 的范围
+整洞示例：
+
+> 使用 golf-tee-edit 把这些素材剪成完整的第 2、7、12 洞实战。保留每一杆，包括失误和推杆完整滚动，原色原声、C 版短尾。洞号和成绩按我提供的记分卡，漏拍或不确定的地方单独列出。先完成一洞样片，再连接三洞并给出章节时间。
+
+## 能力范围
 
 - 无自动检测模型、无人值守全流程或“一键爆款”承诺。
 - 没有测距或落点判定能力；推测轨迹不能证明球实际落在哪里。
 - 默认不加入滤镜、音乐、标题包装和进度条，用户可另行指定。
 - 技术验收不能替代对空挥、球位、遮挡和完整收杆的视觉核对。
-- 只发布技能说明、源代码与打包资源，不附带个人原片、账号数据或机器相关可执行文件。
+- 发布技能说明、源代码、打包资源和获准展示的截图；不附带原片、整段视频、账号数据或机器相关可执行文件。
 
 ## 市场发布包
 
@@ -71,9 +86,19 @@ GitHub Release 可下载不代表腾讯或豆包市场已审核上架；市场�
 
 ## English
 
-**Golf Tee Edit 0.1 · package version 0.1.0 · by dirkcaiusa · [MIT license](LICENSE)**
+**Golf Tee Edit 0.2.0 · by dirkcaiusa · [MIT license](LICENSE)**
 
 Turn long golf tee-shot recordings into an edit that keeps the real swings, their full finishes and the original on-course sound. Export a clean version and, if wanted, a matching version with a short, fading white ball trail.
+
+**New in 0.2.0:** complete-hole and multi-hole sequencing, automatic grouping of visually reviewed shot events, chapter planning and timed native-HLG scorecards. The rules stage uses capture times and golf transitions; it does not classify raw footage or infer scores. Preserve complete putting rolls and reveal confirmed scores after the result. Read the [full-hole guide](references/full-hole-editing.md#english-operating-guide) and [grouping/card interface](references/scorecards-and-grouping.md).
+
+### Real-footage style gallery
+
+| Clean | Style C + scorecard | Conceded finish |
+| --- | --- | --- |
+| ![Clean real shot](assets/examples/clean-shot.jpg) | ![Fading white trail and current-stroke card](assets/examples/style-c-scorecard.jpg) | ![Confirmed conceded bogey](assets/examples/conceded-bogey.jpg) |
+
+The first two stills show the same frame. This reviewed pilot contains four filmed strokes plus a user-confirmed final concession: **Par 4, five strokes, +1/Bogey**. Only authorized screenshots are published. Web stills use SDR/sRGB previews; the edited video retains native HLG. [See style details and example requests](references/styles.md#english).
 
 This is an **agent workflow and local toolset**, not an unattended video editor or an automatic ball-tracking model. An agent with vision capabilities or a human must review the footage and supply verified edit points and tracking coordinates. Start with one or two shots to check that the tools fit your material.
 
@@ -126,6 +151,8 @@ These are evaluation scenarios, not a claim that every scenario has passed in ev
 | “Check whether these SDR clips work with the bundled renderer.” | Explain the HLG-only rendering constraint and choose a suitable alternative; never relabel SDR as HDR. |
 | “Check the finished video's frames, colors and sound sync.” | Perform technical checks and identify the visual and listening checks that still require review. |
 | “Edit my tee shots,” with no footage supplied. | Ask for the source paths; do not fabricate videos, tracking data or results. |
+| “Edit complete holes 2, 7 and 12, including every shot.” | Keep real hole IDs and playing order; preserve short-game results and misses, document unfilmed strokes, and produce chapter offsets. |
+| “Make a GolfCam-style score display.” | Use confirmed hole/par/score data, update results after the outcome, and render timed cards with the native HLG tool after checking placement and color. Unknown values stay unknown. |
 
 ### Requirements and supported footage
 
@@ -136,7 +163,7 @@ These are evaluation scenarios, not a claim that every scenario has passed in ev
 | Audio and export verification | Python 3, FFmpeg/ffprobe, NumPy and SciPy. |
 | Bundled trail renderer | Upright **BT.2020 HLG** footage at a **constant integer frame rate**; outputs **10-bit HEVC**. |
 
-SDR, PQ, variable frame rates, fractional rates such as 29.97 fps, mixed orientation or incompatible clip properties require an appropriate alternative workflow. Windows and Linux users can apply the editing and tracking instructions, but cannot directly run the bundled macOS Swift pipeline. The scripts do not automatically create edit-point or tracking JSON; those inputs must be checked against the footage first.
+SDR, PQ, variable frame rates, fractional rates such as 29.97 fps, mixed orientation or incompatible clip properties require an appropriate alternative workflow. Windows and Linux users can apply the editing and tracking instructions, but cannot directly run the bundled macOS Swift pipeline. The scripts do not detect edit points or ball positions from footage: the hole planner expands already-reviewed cut ranges, and tracking coordinates still need visual verification.
 
 Read the [English skill instructions](SKILL.md#english) for the workflow. Detailed coordinate schemas and executable commands are in the [rendering reference](references/rendering.md) (Chinese).
 
@@ -144,7 +171,9 @@ Read the [English skill instructions](SKILL.md#english) for the workflow. Detail
 
 The recorded technical checks on **6 December 2026** included compiling both Swift tools and running a synthetic HLG sample through cutting, trail rendering, audio muxing and export verification. The 960×540, 60 fps test produced 50 frames of 10-bit HEVC; decoding, frame counts, presentation timestamps and HLG color metadata passed.
 
-That sample was **silent**, so its audio result does not verify real impact-sound synchronization. Its manually specified trail tested rendering and timing, not automatic ball-detection accuracy. Full end-to-end tests inside WorkBuddy and Doubao were **not executed**. Real shot selection, ball tracking, occlusion recovery, perceived color and impact sound still need review with the actual host and footage. See the [evaluation record](EVALUATION.md) for the original evidence and remaining checks.
+On **10 December 2026**, a real four-shot Par 4 pilot with a user-confirmed conceded finish also passed native HLG scorecard rendering and export checks: 2160×3840, 30 fps, 676 frames, 22.533 seconds, and zero detected audio delay across four non-silent source segments. The grouping rules and graphic-exclusion checks brought the Python suite to 16 passing tests. This does not establish automatic raw-video classification, ball-detection accuracy, scoring or marketplace-host validation. See the [evaluation record](EVALUATION.md).
+
+The earlier synthetic sample was **silent**, so that sample alone did not verify real impact-sound synchronization. Its manually specified trail tested rendering and timing, not automatic ball-detection accuracy. Full end-to-end tests inside WorkBuddy and Doubao were **not executed**. Real shot selection, ball tracking, occlusion recovery, perceived color and impact sound still need review with the actual host and footage. See the [evaluation record](EVALUATION.md) for the original evidence and remaining checks.
 
 ### Privacy and licensing
 
