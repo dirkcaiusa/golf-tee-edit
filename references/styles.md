@@ -4,7 +4,7 @@
 
 | 原色无轨迹 / Clean | C 短尾 + 记分卡 / Trail + card | 本洞结果 / Result |
 | --- | --- | --- |
-| ![原色无轨迹实拍截图](../assets/examples/clean-shot.jpg) | ![C 白色短尾与当前杆数记分卡](../assets/examples/style-c-scorecard.jpg) | ![免推后显示五杆加一](../assets/examples/conceded-bogey.jpg) |
+| ![原色无轨迹实拍截图](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.2.0/assets/examples/clean-shot.jpg) | ![C 白色短尾与当前杆数记分卡](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.2.0/assets/examples/style-c-scorecard.jpg) | ![免推后显示五杆加一](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.2.0/assets/examples/conceded-bogey.jpg) |
 
 **原色无轨迹**：去掉空挥和等待，保留正式准备、完整挥杆以及短杆/推杆结果。无滤镜、音乐或自动放大。
 

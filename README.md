@@ -12,7 +12,7 @@
 
 | 原色无轨迹 | C 白色短尾 + 记分卡 | 免推后的最终成绩 |
 | --- | --- | --- |
-| ![原色无轨迹](assets/examples/clean-shot.jpg) | ![C 短尾与记分卡](assets/examples/style-c-scorecard.jpg) | ![免推五杆加一](assets/examples/conceded-bogey.jpg) |
+| ![原色无轨迹](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.2.0/assets/examples/clean-shot.jpg) | ![C 短尾与记分卡](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.2.0/assets/examples/style-c-scorecard.jpg) | ![免推五杆加一](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.2.0/assets/examples/conceded-bogey.jpg) |
 
 同一洞的真实截图，前两张为同一帧；仅发布截图。该洞四次实拍击球，用户确认最后给推，最终 **Par 4 · 5 杆 · +1**。网页截图采用 SDR/sRGB 预览，成片保持原色 HLG。查看[样式说明与调用示例](references/styles.md)。
 
@@ -96,7 +96,7 @@ Turn long golf tee-shot recordings into an edit that keeps the real swings, thei
 
 | Clean | Style C + scorecard | Conceded finish |
 | --- | --- | --- |
-| ![Clean real shot](assets/examples/clean-shot.jpg) | ![Fading white trail and current-stroke card](assets/examples/style-c-scorecard.jpg) | ![Confirmed conceded bogey](assets/examples/conceded-bogey.jpg) |
+| ![Clean real shot](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.2.0/assets/examples/clean-shot.jpg) | ![Fading white trail and current-stroke card](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.2.0/assets/examples/style-c-scorecard.jpg) | ![Confirmed conceded bogey](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.2.0/assets/examples/conceded-bogey.jpg) |
 
 The first two stills show the same frame. This reviewed pilot contains four filmed strokes plus a user-confirmed final concession: **Par 4, five strokes, +1/Bogey**. Only authorized screenshots are published. Web stills use SDR/sRGB previews; the edited video retains native HLG. [See style details and example requests](references/styles.md#english).
 
