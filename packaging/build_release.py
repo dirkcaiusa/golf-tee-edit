@@ -79,6 +79,11 @@ def main():
                 meta["metadata"]["icon"] = "./assets/icon.png"
 
         contents = {prefix + name: (ROOT / name).read_bytes() for name in FILES}
+        if target == "workbuddy":
+            # WorkBuddy permits only root/one-subdirectory/file in a Skill package.
+            for name in list(contents):
+                if name.startswith(prefix + "assets/examples/"):
+                    contents[prefix + "assets/" + Path(name).name] = contents.pop(name)
         if target == "skillhub":
             contents[prefix + "LICENSE.md"] = contents.pop(prefix + "LICENSE")
         if target != "standard":
