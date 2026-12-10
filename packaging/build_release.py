@@ -28,7 +28,7 @@ ZH = "高尔夫开球与整洞剪辑"
 EN = "Golf Tee Edit"
 DESCRIPTION_ZH = (
     "剪辑高尔夫开球、完整一洞与多洞实战：去空挥、按真实顺序保留每杆及短杆推杆结果；"
-    "辅助自动分洞，渲染原色原声、A/B/D 模板（默认 A）、短尾轨迹和多洞记分卡，需视觉复核与本地执行。"
+    "辅助自动分洞，渲染原色原声、A/B/D 模板（默认 A）、短尾轨迹和多洞记分卡；需视觉复核，附带渲染限 macOS HLG。"
 )
 DESCRIPTION_EN = (
     "Edit tee shots, complete holes and multi-hole vlogs; preserve shot outcomes, "

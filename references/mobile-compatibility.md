@@ -1,6 +1,26 @@
-# 移动端与豆包可用性 / Mobile compatibility
+# 适用平台与移动端 / Platform compatibility
 
 核查日期：2026-12-10。区分技能安装、指令调用和视频实际执行，不能以“能读 SKILL.md”代替剪辑成功。
+
+## 当前平台范围
+
+**完整视频渲染目前需要 macOS。** 附带 Swift 代码直接使用 Apple 的 AVFoundation、CoreGraphics、CoreText 与 VideoToolbox；另需 Xcode Command Line Tools、FFmpeg/ffprobe、Python 3、NumPy 和 SciPy。即便 Agent 本身跨平台，本包的渲染链也不会因此跨平台。
+
+| 平台 / 宿主 | 技能入口与适用条件 | 本 skill 的验证状态 |
+| --- | --- | --- |
+| macOS · Codex 本地桌面环境 | 本地技能目录加载；可查看帧、执行脚本、访问授权媒体与工作目录。 | 本机已验证技能加载、A/B/D 实际 HLG 渲染与导出检查；具体素材仍需逐杆复核。 |
+| macOS · Codex CLI / IDE | 支持独立技能；需实际具备帧查看、本机命令与文件访问能力。 | 有条件适用，尚未分别完成宿主端到端实测。 |
+| macOS · Claude Code 本地会话 | 按官方方式放入个人或项目 skills 目录；确认当前模型能审查帧并执行本机脚本。 | 标准技能格式可用，有条件适用；本包未在 Claude Code 内完成端到端实测。 |
+| macOS · WorkBuddy 本地任务 | 使用 WorkBuddy 包，按“添加技能 → 上传技能”导入；选择本地执行环境并确认依赖。 | 包结构已检查；市场收录/上传不等于视频处理流程已验证，尚未端到端实测。 |
+| 豆包工作 · 电脑入口 | 插件包或独立技能包的入口不同；须确认执行环境确实是 Mac，且能调用所需本机工具。 | 有条件、未端到端实测；不能把清单里的 `pc` 理解成支持 Windows 渲染。 |
+| Windows / Linux 上的 Agent | 可参考工作流程、制作清单；原生 Swift 媒体链不可直接运行。 | 不支持附带的完整渲染链。 |
+| iOS / Android、纯网页或云端会话 | 入口能使用技能不代表拥有 Mac 工具；连接 Mac 的条件见下表。 | 手机本地或无 Mac 执行环境时不支持完整渲染；远程路径未实测。 |
+
+AgentSkill、Skillstore、SkillHub、skills.sh、GitHub 等属于发现/分发入口，不能替代执行环境。以用户实际安装包版本和宿主能力为准；本地 0.3.0 更新不代表各市场已同步。
+
+原生渲染器还要求摆正、恒定整数帧率的 BT.2020 HLG 视频；支持 Mac 不等于支持所有视频格式，素材边界见 [渲染说明](rendering.md)。
+
+## 豆包与手机入口
 
 | 使用方式 | 当前结论 |
 | --- | --- |
@@ -17,6 +37,9 @@
 2. [飞书官方：豆包工作的入口与技能](https://www.feishu.cn/content/article/7677519271848610746)：支持从手机发起/接续任务；独立客户端是 PC，移动场景由豆包/飞书承接，能力受当前客户端与开放范围影响。官方说明支持对话式安装、导入技能和手动选择技能，但未证明这个包在具体手机账号可直接安装并成功执行。
 3. [飞书官方帮助：飞书 AI](https://www.feishu.cn/hc/zh-CN/articles/257240089464-%E5%BF%AB%E9%80%9F%E4%BA%86%E8%A7%A3%E9%A3%9E%E4%B9%A6-ai)：列有手机遥控电脑能力。它支持手机作为控制入口的判断，不证明手机原生运行本渲染器。
 4. [盈米官方接入实测](https://www.yingmi.cn/archives/949.html)：介绍豆包手机客户端的技能入口、工作任务 Turbo 和对话运行环境，可指挥本地/云电脑。这是已接入服务商的实例，并非本视频 skill 的验收结果。
+5. [OpenAI 官方技能说明](https://learn.chatgpt.com/docs/build-skills?product=breeze)：独立技能可用于桌面、Codex CLI 与 IDE；插件也可扩展其他入口。这描述技能加载范围，不证明每个入口具备本包的 Mac 渲染环境。
+6. [Claude Code 官方技能说明](https://code.claude.com/docs/en/skills)：支持个人 `~/.claude/skills/` 与项目 `.claude/skills/`；本地个人技能不会自动变成所有云端会话的能力。这里只据此确认入口，不声称本包已实测。
+7. [WorkBuddy 官方技能说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)：支持技能市场安装与本地包上传；自行打包的技能应通过上传入口导入。包可导入与视频可导出须分别验证。
 
 未完成：指定手机型号/系统/App版本的安装、技能可见性、Mac连接、手机原片传输、逐帧读取、完整渲染与回传播放。以上均不能标“已验证”。
 
@@ -30,4 +53,6 @@
 
 ## English
 
-The phone can be a task/control surface, but this package is not a native iOS/Android renderer. Its bundled export chain needs macOS, Apple media frameworks and command-line tools. A connected, authorized Mac is a conditional route; this skill has not been end-to-end tested through Doubao mobile. Ordinary Linux/Windows cloud runtimes cannot run the native HLG chain. The standard Doubao plugin remains PC-visible; standalone skill import does not remove runtime dependencies. Check the actual execution host and media access, report missing capabilities, and never claim mobile success from installation alone.
+The complete bundled export chain requires macOS, Apple media frameworks and command-line dependencies. This local Codex desktop environment has been tested. Codex CLI/IDE, Claude Code and WorkBuddy on a Mac are conditional hosts, not individually verified end-to-end integrations. Doubao also needs an actual Mac execution path. Skill marketplaces are distribution channels, not runtimes.
+
+The phone can be a task/control surface, but this package is not a native iOS/Android renderer. A connected, authorized Mac is a conditional route; this skill has not been end-to-end tested through Doubao mobile. Ordinary Linux/Windows and cloud sessions without a Mac runtime cannot run the native HLG chain. The standard Doubao plugin remains PC-visible; standalone skill import does not remove runtime dependencies. Check the actual execution host, frame inspection and media access. Installation alone does not establish successful editing, and macOS support does not remove the HLG/integer-frame-rate media limits.

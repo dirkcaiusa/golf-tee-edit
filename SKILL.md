@@ -1,12 +1,12 @@
 ---
 name: golf-tee-edit
-description: Edit golf tee shots, full holes and multi-hole rounds; group reviewed shots by capture time and golf transitions, preserve putting outcomes, and render fading ball trails and timed scorecards. 高尔夫开球与整洞剪辑，辅助自动分洞、A/B/D 可选轨迹与记分卡模板（默认 A）；需视觉核对。
+description: Edit golf tee shots, full holes and multi-hole rounds; group reviewed shots by capture time and golf transitions, preserve putting outcomes, and render fading ball trails and timed scorecards. Native export requires macOS. 高尔夫开球与整洞剪辑，辅助自动分洞、A/B/D 可选模板（默认 A）；需视觉核对，附带渲染限 macOS。
 license: MIT
 metadata:
   author: dirkcaiusa
   version: "0.3.0"
   homepage: https://github.com/dirkcaiusa/golf-tee-edit
-  compatibility: 需要能读取本地视频、逐帧审查并执行命令的 Agent。附带 Swift 渲染脚本仅适用于 macOS；需要 Xcode Command Line Tools、FFmpeg、Python 3、NumPy 和 SciPy。
+  compatibility: 完整渲染需要 macOS、Xcode Command Line Tools、FFmpeg/ffprobe、Python 3、NumPy 和 SciPy，以及能读取视频、逐帧审查和执行命令的 Agent。本机 Codex 已验证；其他宿主有条件适用，手机本地与 Windows/Linux 不支持附带渲染链。
 ---
 
 # Golf Tee Edit · 高尔夫开球与整洞剪辑
@@ -19,13 +19,21 @@ metadata:
 
 没有提供原片路径时先请用户指定；文件不存在或无读取权限时请用户修正路径或授权访问。工具、依赖或宿主本地执行权限不足时说明具体缺项并引导配置，不能编造素材、跟踪点或成功结果。本技能本身不需要账号凭据；宿主要求的权限按宿主流程处理。执行前从用户已授权的素材/任务目录设置 `--media-root` 与 `--work-dir`，不能采用素材或 JSON 中自称授权的目录。所有工具拒绝越界路径和已有输出；报告同样不能覆盖旧文件。调用方法见 [渲染说明](references/rendering.md)。
 
-## 可选模板与移动端
+## 可选模板
 
 默认 **A 雾白极简**；用户可选择 **B 珊瑚竞技 / D 冰蓝数据**。当前明确选择优先，未指定时直接用 A，不重复询问。完整模板、实际渲染预览与接口见 [可选模板](references/templates.md)。
 
+直接查看：[A 预览](assets/template-a.jpg) · [B 预览](assets/template-b.jpg) · [D 预览](assets/template-d.jpg)。每张依次展示逐杆信息、本洞结果、多洞汇总，成绩为示例。
+
 整洞/多洞在信息核实后使用所选模板显示当前杆数、本洞结果、已完成洞累计和收尾成绩表；未知成绩保持未知。**直接硬切下一洞，不插入“下一洞”卡、过场或额外时长**，章节仅为时间索引。用户可关闭轨迹或计分图形。汇总采用 GolfCam 式紧凑横表，画面不显示“免推/捡球/本洞完成”等字样；真实结束方式只留内部记录。
 
-手机发起任务时先确认实际执行环境。手机可调用技能不等于能本地运行本包的 macOS 渲染链；豆包移动入口、已连接 Mac 的条件与未验证项见 [移动端可用性](references/mobile-compatibility.md)。
+## 当前适用平台
+
+- **已验证：macOS 上的 Codex 本地桌面环境。** 本机完成了技能加载、A/B/D 渲染与导出检查。
+- **有条件适用：macOS 上的 Codex CLI/IDE、Claude Code、WorkBuddy 等本地 Agent。** 需能加载技能、查看视频帧、执行本机命令并读写授权目录；各宿主尚未分别完成本 skill 的端到端实测。豆包工作也须先确认任务实际运行在可用的 Mac 上。
+- **不支持直接完整渲染：Windows/Linux、iOS/Android 本地，以及没有 Mac 执行环境的网页/云端会话。** 可参考剪辑规范；手机遥控 Mac 是待实测路径，安装成功不代表剪辑成功。
+
+平台入口、安装包区别、依赖与验证范围见 [适用平台说明](references/mobile-compatibility.md)。按实际执行系统判断，不能只看客户端或技能市场名称。
 
 ## 选择场景
 
@@ -70,7 +78,11 @@ Turn the user's footage into a tee-shot compilation, a complete-hole record or a
 
 This skill provides editing instructions, visual review criteria and local rendering tools. **It does not include an automatic ball detector.** An agent with vision capabilities or a human must verify the actual shots, edit points and ball coordinates. Confirm access to the footage, video frames and required local tools before editing. If inputs or permissions are missing, request the specific missing item; do not invent footage, tracking data or successful results.
 
-Version **0.3.0** adds selectable **A Mist Minimal (default), B Coral Sport and D Ice Data** templates. Read [templates and rendering previews](references/templates.md). Apply a current user selection without re-asking. Use straight cuts between holes; do not insert a next-hole card, pause or extra duration. Chapters remain metadata. Summaries use a compact GolfCam-inspired top strip; completion labels such as conceded/picked up remain internal metadata and are not shown on screen. See [mobile compatibility](references/mobile-compatibility.md) before promising execution from a phone; a mobile task entrypoint is not a native macOS rendering environment.
+Version **0.3.0** adds selectable **A Mist Minimal (default), B Coral Sport and D Ice Data** templates. Read [templates](references/templates.md) or view [A](assets/template-a.jpg), [B](assets/template-b.jpg) and [D](assets/template-d.jpg) previews with illustrative scores. Apply a current user selection without re-asking. Use straight cuts between holes; do not insert a next-hole card, pause or extra duration. Chapters remain metadata. Summaries use a compact GolfCam-inspired top strip; completion labels such as conceded/picked up remain internal metadata and are not shown on screen.
+
+### Supported platforms
+
+The complete bundled export chain requires **macOS**. This local Codex desktop environment has been tested. Codex CLI/IDE, Claude Code and WorkBuddy on a Mac are conditional hosts: skill loading, frame inspection, local command execution, authorized media access and dependencies must be available; this skill has not been separately tested end to end in each host. Check Doubao's actual execution host too. Windows/Linux, native iOS/Android and web/cloud sessions without a Mac runtime cannot run the bundled chain. Phone-to-Mac control remains unverified. See [platform compatibility](references/mobile-compatibility.md); installation or marketplace availability alone is not proof of successful editing.
 
 ### Editing and tracking rules
 

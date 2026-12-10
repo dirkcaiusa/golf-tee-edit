@@ -32,6 +32,18 @@
 - 球可见时紧跟实测球位；用户允许时，丢失后根据既有运动估计，并在工作记录中区分实测和估计。
 - 合并原始音频后一次编码，检查帧数、时序、色彩标签、切点背景与逐杆声音同步。
 
+## 当前适用平台
+
+| 平台 / 执行环境 | 当前适用情况 |
+| --- | --- |
+| macOS · Codex 本地桌面环境 | 已本机验证 A/B/D 渲染与导出检查。 |
+| macOS · Codex CLI/IDE、Claude Code、WorkBuddy 等本地 Agent | 有条件适用：能加载技能、查看视频帧、运行本机命令，且依赖齐全；尚未逐宿主端到端实测。 |
+| 豆包工作 · 电脑或手机入口 | 先确认实际执行环境是可用 Mac；本 skill 的豆包端到端流程未实测。 |
+| Windows/Linux，或无 Mac 执行环境的网页/云端会话 | 可参考剪辑规范，不能直接运行附带的完整渲染链。 |
+| iOS/Android 手机本地 | 不能直接运行本包；手机遥控 Mac 为待实测路径。 |
+
+核查日期：2026-12-10。技能市场是分发入口；能安装不等于能导出视频。详细条件、包格式与来源见 [适用平台说明](references/mobile-compatibility.md)。
+
 ## 使用条件
 
 Agent 需要能够读取本地视频、查看视频帧、执行命令并保存文件。附带 Swift 工具使用 macOS 的 AVFoundation、CoreGraphics 和 VideoToolbox，需要可用的 Xcode Command Line Tools。音频和验收工具需要 Python 3、FFmpeg/ffprobe，验收另需 NumPy、SciPy。
@@ -130,6 +142,10 @@ This is an **agent workflow and local toolset**, not an unattended video editor 
 There is no fixed shot count or assumed course layout. Predicted flight is not a distance measurement or proof of where the ball landed. The skill does not promise viral reach, a particular completion rate or a two-second exit-rate target.
 
 **0.2.2 security update:** all tools require an authorized `--work-dir`; use `--media-root` for source directories. Local readers reject paths outside those roots, URLs, playlists and external media references. Planning also validates every source and stores its canonical path. Reports are created exclusively and cannot replace existing files or symlinks. Swift builds now include `media_scope.swift`; see the [current invocation guide](references/rendering.md#file-boundaries-english).
+
+### Supported platforms
+
+The bundled export chain needs **macOS**. This local Codex desktop environment has been verified. Codex CLI/IDE, Claude Code and WorkBuddy on a Mac are conditional hosts, not separately verified end-to-end integrations. Doubao also needs an actual Mac execution path. Native Windows/Linux/iOS/Android and web/cloud sessions without a Mac runtime cannot run this renderer; phone-to-Mac control remains unverified. Skill marketplaces distribute packages rather than supply the required runtime. See [platform conditions and evidence](references/mobile-compatibility.md).
 
 ### Install and start
 
