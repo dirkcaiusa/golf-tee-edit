@@ -117,3 +117,17 @@ English: Version 0.4.0 uses only the tee-shot source location to match supplied 
 这些数值仅验证已有审查数据下的样片生成/样式迭代，不包含新的 Agent 视觉分析、编译、用户等待或最终高清成片总耗时。新旧小样分辨率不同；新小样用于确认布局/节奏，不证明高清导出提速。测试限一份实拍、一台机器，重复测量不是温控实验，不宣称普遍达到端到端 10 倍。
 
 English: This unreleased local update moves real-footage style previews before full-batch analysis/export, retains explicit reuse authorization and records actual acceptance separately from generated pending receipts. Source-frame analysis is content-pinned and remapped without re-tracking. On one pre-reviewed real 419-frame tee/putt fixture, the first source-based 720 preview was about 3.1× faster including snapshot capture; three cache-hit style revisions were about 7.1× faster than the old high-resolution preview workflow, which also reused its master/audio. These are preview measurements with different resolutions, not fresh-scene analysis, user satisfaction or native-resolution final-export speed. All 167 previously rendered ball coordinates/times were preserved, including their existing observed/predicted states.
+
+## 2026-12-10：实战叙事与结尾复核（本地优化，未发布）
+
+沟通指南区分实战、单杆与趣味意图，将有依据的目标或中性问题放入现有 `shot_label`，并给出自然语言修改示例。保留真实结果和按需选择的反应，不把高赞案例归因于某个模板，也不承诺传播效果。
+
+- 补齐计划器和分析复用工具对 `completion_frame` 的切点检查，新增可选 `reaction_end_frame`；切掉标记、非整数/布尔帧号和同片段事件倒序均被拒绝。先用回归复现未拦截结束帧的问题，再修复。
+- `--review-clips` 将指定的修改镜头加入代表预览，按原顺序去重，回执列出实际片段。当前完整回归 **57 项通过**（22.13 秒），包含原生媒体、模板、原声和打包；Skill 结构检查通过。
+- 使用同一份已审查实拍的开球和长推：419 帧、30 fps、13.967 秒、720×1280、10-bit BT.2020 HLG。开头仅将“开球”换成中性问题，保留已确认成绩与真实给推状态；不声称拍到第五次击球或入洞。
+- 冷预览 9.96 秒；改一句提示命中代理/原声缓存，3.25 秒。随后画面复核发现人物走近镜头会进入卡片区域，将结尾图形提前收起，画面时长不变；该局部修订 3.23 秒，再次命中缓存。三个阶段均复用同一分析指纹和 42 个球位记录，未新增预测。
+- 样片解码、帧数、PTS、HLG 标签及两段原声音频同步检查通过，延迟均为 0 ms，相关性大于 0.9998。实际源片的结束确认/反应帧删除试验均被拦截。人工查看开头、结果和接近镜头的结尾帧；普通 JPEG 仅作布局/动作检查，不能证明 HDR 显示一致性。
+
+这是同一台机器的一次冷启动和两次不同局部修订，不能据此计算普遍加速比。计时不含先前素材分析、用户等待和高清出片；回执仍为待确认，不宣称已获得用户满意或端到端十倍提升。
+
+English: The local narrative update reuses existing shot labels for evidenced goals or neutral prompts, protects optional completion/reaction markers, and includes affected clips through `--review-clips`. All 57 regression tests pass. A real 419-frame HLG excerpt preserved the same 42 reviewed ball positions, original audio and confirmed concession/score. The cold preview took 9.96 seconds; a prompt edit and a separately reviewed ending-clearance edit reused proxy/audio in 3.25 and 3.23 seconds. Decode/timing/color metadata and audio checks passed. These are individual preview runs, not end-to-end speed, virality or user-acceptance evidence; JPEG inspections verify layout/action only.

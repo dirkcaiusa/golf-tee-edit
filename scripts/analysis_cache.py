@@ -124,9 +124,15 @@ def materialize(cache, edit, scope, allow_predicted=False):
         canvas = canvas or source['canvas']
         if source['canvas'] != canvas:
             raise ValueError('Use the same upright review canvas for this edit.')
-        for field in ('impact_frame', 'finish_frame', 'result_frame'):
+        for field in ('impact_frame', 'finish_frame', 'result_frame', 'completion_frame', 'reaction_end_frame'):
             if field in clip and not start <= integer(clip[field], field) < end:
                 raise ValueError(f'Cut removed its {field}; review the cut before proceeding.')
+        if 'impact_frame' in clip and any(clip[k] < clip['impact_frame']
+                for k in ('finish_frame', 'result_frame', 'completion_frame', 'reaction_end_frame') if k in clip):
+            raise ValueError('Finish/result/completion/reaction cannot precede impact.')
+        if 'reaction_end_frame' in clip and any(clip[k] > clip['reaction_end_frame']
+                for k in ('finish_frame', 'result_frame', 'completion_frame') if k in clip):
+            raise ValueError('Reaction end cannot precede the retained finish/result/completion.')
         for segment in source['segments']:
             selected = [p for p in segment if start <= p['frame'] < end]
             if any(p['state'] == 'predicted' for p in selected) and not allow_predicted:

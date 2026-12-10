@@ -13,20 +13,25 @@ from media_io import FileScope, MEDIA_INPUT, add_scope_arguments
 SCRIPTS = Path(__file__).resolve().parent
 
 
-def select_clips(edit, selection):
+def select_clips(edit, selection, review_clips=None):
     lengths = [integer(c['end_frame_exclusive'], 'end') - integer(c['start_frame'], 'start') for c in edit['clips']]
     if not lengths or min(lengths) <= 0:
         raise ValueError('Need nonempty positive cut ranges.')
-    indices = list(range(len(lengths))) if selection is None else [int(n) - 1 for n in selection.split(',')]
-    if not indices or indices != sorted(set(indices)) or min(indices) < 0 or max(indices) >= len(lengths):
-        raise ValueError('--clips must contain distinct, increasing one-based clip numbers.')
+    def indices_for(value, option):
+        indices = [int(n) - 1 for n in value.split(',')]
+        if not indices or indices != sorted(set(indices)) or min(indices) < 0 or max(indices) >= len(lengths):
+            raise ValueError(f'{option} must contain distinct, increasing one-based clip numbers.')
+        return indices
+    indices = list(range(len(lengths))) if selection is None else indices_for(selection, '--clips')
+    if review_clips is not None:
+        indices = sorted(set(indices) | set(indices_for(review_clips, '--review-clips')))
     old, new, spans = 0, 0, []
     for i, length in enumerate(lengths):
         if i in indices:
             spans.append((old, old + length, new))
             new += length
         old += length
-    return dict(fps=edit['fps'], clips=[edit['clips'][i] for i in indices]), spans, old
+    return dict(fps=edit['fps'], clips=[edit['clips'][i] for i in indices]), spans, old, [i + 1 for i in indices]
 
 
 def remap_cards(cards, spans, total):
@@ -118,6 +123,7 @@ def main():
     parser.add_argument('--renderer', type=Path, required=True, help='Explicitly supplied, locally compiled render_c in work-dir.')
     parser.add_argument('--scorecards', type=Path)
     parser.add_argument('--clips', help='Reviewed representative clips, e.g. 1,4; default: all supplied cuts.')
+    parser.add_argument('--review-clips', help='Also include these changed clips, e.g. 4 for a revised ending; preserve playing order.')
     parser.add_argument('--template', choices=('A', 'B', 'D'), default='A')
     parser.add_argument('--short-edge', type=int, default=720)
     parser.add_argument('--reuse', type=Path, help='Previous preview.json; reuse matching proxy and original audio.')
@@ -129,7 +135,7 @@ def main():
     output = scope.output(args.output_directory)
     renderer = scope.input(args.renderer)
     original = json.loads(scope.input(args.edit).read_text())
-    selected, spans, total = select_clips(original, args.clips)
+    selected, spans, total, selected_numbers = select_clips(original, args.clips, args.review_clips)
     cache = load_cache(args.analysis, scope)
     edit, traces, tracking = materialize(cache, selected, scope, args.allow_predicted)
     width, height = geometry(cache, edit, tracking['canvas'], args.short_edge)
@@ -181,6 +187,7 @@ def main():
                  renderer_sha256=fingerprint(renderer))
     write_json(output / 'style.json', style)
     report = dict(purpose='style_preview', style_confirmation='pending', style_id=digest(style),
+        selected_clip_numbers=selected_numbers,
         preview_id=digest(dict(style=style, edit=edit, analysis_id=cache['analysis_id'])),
         analysis_id=cache['analysis_id'], points_reused=len(tracking['points']),
         proxy_reused=hit, proxy=proxy, stages=stages, seconds=time.perf_counter() - started,

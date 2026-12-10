@@ -33,6 +33,8 @@ python3 "$SKILL_DIR/scripts/analysis_cache.py" capture "$WORK_DIR/review.json" "
 
 `edit.json` 使用现有剪辑清单；`--clips 1,4` 表示选择第 1、4 段已核实剪辑，保持原顺序。图形输入沿用**完整 edit 的母版帧号**；工具会将所选图形及结果时机映射到预览，不把缺失镜头当成完整记录。
 
+`--review-clips 4` 将这次修改的第 4 段加入选择；例如 `--clips 1 --review-clips 4` 实际预览第 1、4 段，保持原顺序且不重复。两组选项均使用当前完整 edit 中从 1 开始的片段序号，须升序且无重复。Agent 根据本次反馈指定受影响镜头，工具不自动理解自然语言；结尾多机位需列全。省略 `--clips` 仍预览全部输入片段。回执 `selected_clip_numbers` 记录实际覆盖的片段，配合 `preview_id` 和变更说明确认。
+
 先按渲染指南编译一次 `render_c`，放在任务目录。然后：
 
 ```bash
@@ -50,6 +52,8 @@ python3 "$SKILL_DIR/scripts/preview_edit.py" "$WORK_DIR/edit.json" "$WORK_DIR/an
 ```
 
 模板、地图位置或信息多少变化时，源球位不重做；源内容/切点/尺寸/工具版本相同且文件校验通过，就复用代理与原声。修改切点后重新生成代理，但源片球位通过源帧重映射继续复用。源内容改变则拒绝旧分析。每次使用新输出目录，不覆盖旧结果。
+
+首杆短提示直接修改既有卡片的 `shot_label` 与展示区间，同样复用代理/原声；没有确认的目标不能填成事实。改结尾时保留 `result_frame`、`completion_frame` 及已选择的 `reaction_end_frame`，工具拒绝将这些帧剪到区间外。球位缓存复用不代替新延长区域的视觉核对；没审查的后续飞行不追加假轨迹。
 
 图形间重叠仍由渲染器拒绝。已有记分卡区间绑定 edit；切点改变后必须先从已核实事件重新生成区间和结果帧，再传入，不能拿旧帧号碰运气。球位复用不意味着成绩时机可以不更新。
 
@@ -70,5 +74,7 @@ python3 "$SKILL_DIR/scripts/analysis_cache.py" materialize "$WORK_DIR/analysis.j
 Pin reviewed observations with `analysis_cache.py capture`: absolute authorized source path, integer FPS, upright uncropped canvas and consecutive source-frame segments with explicit evidence and observed/predicted states. Empty segments are allowed for sources that need no trail. The snapshot binds media metadata, PTS and source SHA-256 to an analysis ID. Reuse checks actual file contents and current authorization; it does not prove the original visual review was correct. Local caches may contain paths/GPS and must not be published with the skill.
 
 Use `preview_edit.py` with a representative reviewed edit subset and a locally compiled `--renderer`. The commands above show the exact interface. Scorecards use the full edit's frame grid; the tool remaps intervals and result timing into the selected preview. It produces an upright 720-short-edge HLG preview directly from original sources, preserves source audio and verifies the result. Select a full swing and complete short-game result for full-hole work. Do not fabricate unreviewed ball points to accelerate a preview.
+
+Use `--review-clips 4` to add an affected ending to `--clips 1`; the tool previews clips 1 and 4 once, in playing order, and records `selected_clip_numbers`. Both lists use distinct increasing one-based indices in the current full edit. The agent identifies affected clips, including all necessary result angles; the tool does not interpret feedback itself. Omitting `--clips` still selects all supplied cuts. Brief factual/neutral prompts reuse the existing `shot_label` and proxy/audio cache. Retain annotated `completion_frame` and selected `reaction_end_frame` within revised cuts; extending a cut still requires visual review of the newly included material.
 
 Changing template/cards can reuse the prior report's checked proxy/audio using `--reuse`; source-frame observations are reused independently. Cut changes regenerate the proxy and remap ball points; regenerate score timing from reviewed events too. Changed source content invalidates analysis. `--allow-predicted` requires existing user authorization and preserves disclosure. Every output directory is new. Generated pending style receipts are not approval. After actual acceptance or explicit reuse authorization, materialize the complete reviewed edit and run the existing native-resolution export/verification chain with the same style configuration. Command timing excludes prior visual analysis, compilation and user wait; never report it as end-to-end user satisfaction time.

@@ -104,9 +104,31 @@ class PreviewReuseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Overlapping'):
             materialize(self.cache, edit, self.scope)
 
+    def test_cut_retains_completion_and_selected_reaction_without_retracking(self):
+        self.edit['clips'][0].update(completion_frame=9, reaction_end_frame=11)
+        _, _, tracking = materialize(self.cache, self.edit, self.scope)
+        self.assertEqual(tracking['analysis_id'], self.cache['analysis_id'])
+        for changes in (dict(end_frame_exclusive=9), dict(end_frame_exclusive=11),
+                        dict(completion_frame=3), dict(reaction_end_frame=8),
+                        dict(completion_frame=True), dict(reaction_end_frame=11.5)):
+            edit = copy.deepcopy(self.edit); edit['clips'][0].update(changes)
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                materialize(self.cache, edit, self.scope)
+
+    def test_changed_ending_is_added_to_representative_preview_in_playing_order(self):
+        edit = dict(fps=30, clips=[dict(start_frame=i*10, end_frame_exclusive=i*10+10) for i in range(4)])
+        selected, spans, total, numbers = select_clips(edit, '1,3', '3,4')
+        self.assertEqual(numbers, [1, 3, 4])
+        self.assertEqual([c['start_frame'] for c in selected['clips']], [0, 20, 30])
+        cards = [dict(start_frame=37, end_frame_exclusive=40, gross_score=5, result_after_frame=37)]
+        self.assertEqual(remap_cards(cards, spans, total)[0]['result_after_frame'], 27)
+        for required in ('0', '5', '2,1', '1,1', '-1', '', 'ending'):
+            with self.subTest(required=required), self.assertRaises(ValueError):
+                select_clips(edit, '1', required)
+
     def test_representative_selection_and_score_timing(self):
         edit = dict(fps=30, clips=[dict(source_path=str(self.source), start_frame=0, end_frame_exclusive=10) for _ in range(3)])
-        selected, spans, total = select_clips(edit, '1,3')
+        selected, spans, total, numbers = select_clips(edit, '1,3')
         self.assertEqual(len(selected['clips']), 2)
         cards = [dict(start_frame=0, end_frame_exclusive=10, stroke=1),
                  dict(start_frame=20, end_frame_exclusive=25, stroke=3),
@@ -165,13 +187,14 @@ class PreviewPipelineTests(unittest.TestCase):
             def run(name, style, previous=None):
                 command = [sys.executable, str(SCRIPTS / 'preview_edit.py'), str(root / 'edit.json'),
                     str(root / 'analysis.json'), str(root / name), '--renderer', str(binary),
-                    '--template', style, '--short-edge', '160', '--work-dir', str(root)]
+                    '--template', style, '--short-edge', '160', '--clips', '1', '--review-clips', '2', '--work-dir', str(root)]
                 if previous:
                     command += ['--reuse', str(root / previous / 'preview.json')]
                 result = subprocess.run(command, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 report = json.loads((root / name / 'preview.json').read_text())
                 self.assertEqual(report['style_confirmation'], 'pending')
+                self.assertEqual(report['selected_clip_numbers'], [1, 2])
                 self.assertEqual(json.loads((root / name / 'verification.json').read_text())['decode'], 'passed')
                 return report
             first = run('first', 'A')
