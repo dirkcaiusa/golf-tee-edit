@@ -56,15 +56,17 @@ metadata:
 
 ## 工作流程
 
-1. **盘点素材。** 用 `scripts/media_io.py` 的受限 ffprobe 入口读取拍摄时间、时长、帧率、分辨率、旋转、色彩标签和音轨。核对缺片、重复开球和已经剪过的合集；哈希只能发现逐字节重复，不能排除重新编码后的重复内容。发现会影响杆数或顺序的真实歧义时，完成可独立判断的部分再询问，不编造洞号。
-2. **找正式击球并精剪。** 先看低频接触表，再逐帧查看候选击球前后。把球离开原位作为核心证据；声音、草屑和杆头经过只能辅助。按 [剪辑与跟踪检查](references/editing-and-tracking.md) 保存每杆的起杆、击球和收杆证据及剪辑点。整洞另按 [整洞流程](references/full-hole-editing.md) 留下停球/入洞结果与缺片记录。
-3. **建立干净母版。** 先完成无字幕、无轨迹的画面剪辑。混合帧率、旋转或色彩空间先单独处理并检查；不要把 SDR 直接标记为 HDR。macOS/iPhone HLG 可使用 [渲染与文件约定](references/rendering.md) 中的已验证脚本。
-4. **做球位跟踪。** 从正式击球开始到该段结束逐帧检查，而不是只找前几个点就提前外推。检测器仅提供候选；复核球心、高光偏移、树线、帽子和球杆遮挡。保存每帧的 `observed` / `manual_observed` / `predicted` 状态，渲染坐标从这份记录生成。
-5. **合成和原声。** 使用用户已选样式；无额外要求时采用 A 模板，不必先做多套候选。先用一两杆验证新素材的颜色、坐标和声音，再导出全片。把各原片精确裁出的 PCM 连成连续音频后统一编码，避免逐段 AAC 拼接造成延迟累积。
+1. **明确目标并盘点。** 沿用当前指令和已确认偏好；初次使用或改风格时读 [沟通与样片确认](references/communication.md)。推荐一个效果，仅问会改变剪辑范围或事实的问题。用 `scripts/media_io.py` 检查拍摄时间、时长、帧率、方向、色彩和声音，尽早发现不适用的素材；核对缺片和重复内容，不从文件数推算杆数。
+2. **先核对代表片段。** 由低频接触表定位，再逐帧确认真实击球和完整结果。按 [剪辑与跟踪检查](references/editing-and-tracking.md) 保存源帧证据。整洞小样覆盖全挥杆和短杆/推杆，不必先分析所有杆或建立整片高清母版。
+3. **先看样片再批量。** 用 [预览与复用工具](references/preview-and-reuse.md) 从原片生成短样，展示节奏、遮挡和信息量。新样式先反馈，局部修改后再看；明确“沿用上一版直接做”则技术检查后继续，不重复询问。“看看冰蓝”仅交付预览。记录实际确认的版本和范围，不能把生成样片当作已批准。
+4. **复用分析完成全片。** 按源片帧号、摆正画布保存 `observed/manual_observed/predicted` 及证据，以源文件内容指纹校验。换模板/地图位置不重找球，改切点重映射球位并更新图形时机；源片或坐标变换改变则重新核对。补齐其余片段的逐帧审查，仍检查遮挡恢复和实际结果。
+5. **高清合成与原声。** 按确认样片的配置建立干净母版并渲染；保留原分辨率颜色/坐标检查。使用 [渲染流程](references/rendering.md)，不把 SDR 标为 HDR。各原片精确裁出的 PCM 连成连续音轨后统一编码；相同剪辑的音频可复用。
 6. **完成验证再交付。** 检查每杆无空挥、准备时长、收杆完整、跟球位置和遮挡恢复；整洞另核对逐杆顺序、短杆滚动、结束状态与成绩显示时机。技术检查覆盖全片解码、帧数/时长、色彩与原声同步。用绝对路径提供可播放成片，报告实际时长与版本。未经要求不发布或上传。
 
 ## 复用工具与能力边界
 
+- [scripts/analysis_cache.py](scripts/analysis_cache.py)：固定已审查的源帧记录与内容指纹，验证授权和源内容后映射到新剪辑；不代替视觉审查。
+- [scripts/preview_edit.py](scripts/preview_edit.py)：从代表原片剪辑直接生成带原声的 HLG 小样，按内容复用代理/音频并记录阶段耗时；不是最终高清导出或自动批准。
 - [scripts/tee_hole_map.py](scripts/tee_hole_map.py)：仅用一段已核实开球原片的 GPS 与本地 OSM 地图匹配球洞，输出真实轮廓或待确认原因；不定位球或落点，不自动获取地图。
 - [scripts/auto_group_holes.py](scripts/auto_group_holes.py)：按内嵌时间和已审查的击球事件分组；输出边界理由和待核对项，不是视频分类模型。
 - [scripts/plan_holes.py](scripts/plan_holes.py)：验证人工核对的洞/杆清单，生成剪辑点与章节时间，保留未知成绩与漏拍提示；不识别视频内容。
@@ -105,17 +107,19 @@ The complete bundled export chain requires **macOS**. This local Codex desktop e
 
 ### Workflow and tool selection
 
-1. **Inspect the sources.** Use the guarded ffprobe entrypoint `scripts/media_io.py` to check capture time, duration, frame rate, dimensions, rotation, color metadata and audio. Resolve ambiguities that affect ordering or shot count. Read [editing and tracking checks](references/editing-and-tracking.md) when selecting clips and verifying ball positions.
-2. **Find the real strike.** Use contact sheets to locate candidates, then inspect frames around impact. The ball leaving its original position is the main evidence; sound, debris and club motion are supporting evidence. Save the takeaway, impact and full-finish evidence with each clip's edit points. For full holes, also record results, completion states and missing strokes; propose groups with `scripts/auto_group_holes.py`, review its boundary reasons, then build cuts/chapters with `scripts/plan_holes.py`. See [grouping and scorecards](references/scorecards-and-grouping.md) for inputs and native HLG card rendering.
-3. **Build the clean master first.** Handle mixed orientation, frame rates or color spaces with a suitable workflow. Never relabel SDR as HDR. For supported macOS HLG footage, follow the input schemas and commands in [rendering instructions](references/rendering.md).
-4. **Verify the trail.** Treat detector output as candidate coordinates. Check ball centers, bright highlights, the tree line, hats, club occlusions and recovery after loss. Render from the verified tracking record, not a guessed full-flight curve.
-5. **Render and preserve the audio.** Validate one or two shots before processing the full batch. Concatenate precisely trimmed PCM from the sources, encode the combined audio once, then mux it; encoding every segment to AAC separately can accumulate delays.
+1. **Understand the goal and inspect sources.** Follow current instructions and confirmed preferences. For first use or style changes, read [communication and confirmation](references/communication.md#english). Recommend one look; ask only about material scope/fact gaps. Inspect capture time, FPS, orientation, color and audio early through `media_io.py`; check missing/duplicate footage rather than counting files as strokes.
+2. **Review representative shots first.** Locate candidates using contact sheets, then verify impact, full finish and visible result. Save source-frame evidence using [editing and tracking checks](references/editing-and-tracking.md). A full-hole pilot includes full-swing and short-game footage; do not wait for full-batch tracking or a high-resolution master.
+3. **Preview before batch production.** Use the [source-based preview tools](references/preview-and-reuse.md#english) to show rhythm, clearance and information density. Get feedback on new looks, revising only affected parts. Explicit reuse permits proceeding after technical review without another approval. A request to see a style requests a preview. Record actual acceptance and scope, never infer approval from a generated receipt.
+4. **Reuse analysis and complete the edit.** Bind observed/manual_observed/predicted evidence to source frames, upright canvas and content hashes. Style/map changes reuse ball observations; cut changes remap them and require updated score timing. Changed source content or coordinate transforms require re-review. Complete all remaining shot/occlusion/outcome checks; grouping/planning tools still operate on visually reviewed events.
+5. **Render native resolution and preserve audio.** Use the accepted preview's configuration for the clean master and graphics. Retain native-resolution color/coordinate checks and follow [rendering instructions](references/rendering.md). Never relabel SDR as HDR. Precisely trim and join PCM, encode once and reuse audio for identical cuts.
 6. **Check and deliver.** Review practice-swing removal, setup timing, full finishes, color, trail placement and impact sound. For full holes, check stroke order, complete putting rolls, honest completion states and score-update timing. Run technical checks for full-file decoding, frame counts, duration, timestamps, color metadata and audio alignment. Provide playable output paths, actual durations and version labels. Publishing or uploading requires a separate user request.
 
 The bundled toolchain has these roles:
 
 | Tool | Purpose and limits |
 | --- | --- |
+| `scripts/analysis_cache.py` | Pins reviewed source-frame observations to actual file contents and authorized paths, then remaps them to new edits without re-tracking. Not a visual detector. |
+| `scripts/preview_edit.py` | Makes original-audio HLG style previews directly from selected source cuts; reuses matching proxies/audio and records timings. Not final export or user approval. |
 | `scripts/auto_group_holes.py` | Groups visually reviewed events using capture time and golf transitions, preserving uncertain boundaries for review. Not a video classifier or scoring model. |
 | `scripts/plan_holes.py` | Converts a reviewed hole/shot ledger into compatible cuts and chapters; validates ranges and missing-shot declarations without detecting footage or inferring scores. |
 | `scripts/native_cut.swift` | Native macOS HEVC picture cuts for compatible clips with matching frame rate, geometry and color space; audio is handled separately. |

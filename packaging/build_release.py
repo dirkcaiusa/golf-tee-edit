@@ -21,6 +21,8 @@ FILES = [
     "scripts/finish_audio.py", "scripts/native_cut.swift",
     "scripts/overlay_styles.swift", "scripts/render_c.swift", "scripts/verify_export.py",
     "scripts/media_io.py", "scripts/media_scope.swift",
+    "scripts/analysis_cache.py", "scripts/preview_edit.py",
+    "references/communication.md", "references/preview-and-reuse.md",
 ]
 _, header, body = (ROOT / "SKILL.md").read_text().split("---", 2)
 BASE = yaml.safe_load(header)

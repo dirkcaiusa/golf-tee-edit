@@ -21,7 +21,9 @@ class WorkBuddyPackageTests(unittest.TestCase):
             names = archive.namelist()
             self.assertTrue(all(len(Path(name).parts) <= 3 for name in names), "WorkBuddy rejects nested subdirectories")
             self.assertEqual(len([name for name in names if name.endswith(".jpg")]), 5)
-            for path in ("scripts/tee_hole_map.py", "references/tee-location-and-maps.md", "assets/hole-map-d.jpg"):
+            for path in ("scripts/tee_hole_map.py", "references/tee-location-and-maps.md", "assets/hole-map-d.jpg",
+                         "scripts/analysis_cache.py", "scripts/preview_edit.py",
+                         "references/communication.md", "references/preview-and-reuse.md"):
                 self.assertIn("golf-tee-edit/" + path, names)
             self.assertFalse(any(name.lower().endswith((".mov", ".mp4")) for name in names))
 

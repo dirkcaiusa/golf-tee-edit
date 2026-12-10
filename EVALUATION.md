@@ -99,3 +99,21 @@ English: 0.2.2 also enforces source authorization while building edit plans. The
 - 公开包只增加一张授权的冰蓝球洞图截图；原视频、完整成片、精确 GPS 与追踪工作记录留在本地。地图数据按 ODbL 使用，画面和说明保留 OpenStreetMap 贡献者署名及许可链接。
 
 English: Version 0.4.0 uses only the tee-shot source location to match supplied OSM geometry, returns ambiguous cases for confirmation, and renders attributed hole diagrams. All 42 regression tests pass. One real-hole A/D export was checked; this does not establish general location-recognition accuracy, measured shot distances or live pin positions. Marketplace review remains separate from local validation.
+
+## 2026-12-10：提前样片与分析复用（本地优化，未发布）
+
+新沟通指南把真实素材样片放在全量跟踪和高清母版之前；新风格需要实际反馈，明确沿用已有风格时不重复询问。工具不会把生成预览视为已批准。语义反馈映射到实际支持的图形/剪辑变化，一次提供一个相关使用技巧。
+
+`analysis_cache.py` 保存经审查的源帧、观测/预测状态、媒体内容指纹和 PTS，复用时重新检查当前授权和源内容。`preview_edit.py` 从所选原片剪辑直接生成带原声的 HLG 小样；换样式复用代理/音频，改切点重新生成代理并重映射源球位。输出记录实际阶段耗时和待确认样式标识。
+
+在 Apple M5 / 32 GiB / macOS 26.6.2 上，使用同一组已审查的开球与推杆实拍、419 帧、30 fps、13.967 秒，对比旧高清小样流程与新 720×1280 预览。两者均包含原声与完整技术检查，工具预先编译：
+
+- 首次小样：旧流程 44.16 秒；新流程 13.75 秒，加一次分析快照 0.48 秒，约 **3.1 倍**。这是一次配对测量。
+- 改样式：旧流程同样复用已有高清母版和已编码音频，三次中位数 38.14 秒；新流程三次实际命中代理/音频复用，中位数 5.35 秒，约 **7.1 倍**。前一组因工具源码变化而正确失效的缓存测量没有计入命中结果。
+- 复用全片的 167 个已绘制球位（162 观测、5 既有预测），坐标与时间完全等同原渲染输入，没有新增预测。改留白的时间重映射、内容变化失效、越界/软链接、无效坐标、预测授权、图形时机与重复剪辑均有回归覆盖。
+- 完整回归 **54 项通过**，包含真实媒体管线的样式复用/切点失效检查及打包完整性。真实素材的“地图只在开球显示”命中代理复用；开球前留白缩短 15 帧时重新生成代理，42 个样片球位及观测状态保持不变并正确前移。
+- 新代理与旧原生母版按同一时间逐帧缩小比较全部 419 帧，最大平均像素差约 0.724/255；这是低分辨率数值检查，不是 HDR 显示等价性证明。完整高清验证产物为 2160×3840、30 fps、676 帧、22.533 秒、10-bit BT.2020 HLG；解码/PTS/原声检查通过，四段原声最大延迟 0 ms，切点未覆盖背景最大平均误差约 0.138/255。
+
+这些数值仅验证已有审查数据下的样片生成/样式迭代，不包含新的 Agent 视觉分析、编译、用户等待或最终高清成片总耗时。新旧小样分辨率不同；新小样用于确认布局/节奏，不证明高清导出提速。测试限一份实拍、一台机器，重复测量不是温控实验，不宣称普遍达到端到端 10 倍。
+
+English: This unreleased local update moves real-footage style previews before full-batch analysis/export, retains explicit reuse authorization and records actual acceptance separately from generated pending receipts. Source-frame analysis is content-pinned and remapped without re-tracking. On one pre-reviewed real 419-frame tee/putt fixture, the first source-based 720 preview was about 3.1× faster including snapshot capture; three cache-hit style revisions were about 7.1× faster than the old high-resolution preview workflow, which also reused its master/audio. These are preview measurements with different resolutions, not fresh-scene analysis, user satisfaction or native-resolution final-export speed. All 167 previously rendered ball coordinates/times were preserved, including their existing observed/predicted states.

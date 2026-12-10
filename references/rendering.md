@@ -46,6 +46,8 @@ SDR、PQ、VFR、非整数帧率或混合方向素材不套用 HLG 标签。选�
 
 ## 执行
 
+首次或改风格时，先按 [沟通与确认](communication.md) 和 [源片样片工具](preview-and-reuse.md) 制作代表小样；下面的完整高清链用于样式已确认/明确沿用之后。源帧分析可由 `analysis_cache.py materialize` 映射到当前 edit，修改模板无需重新找球。小样和最终渲染使用同一套样式配置。
+
 下面 `SKILL_DIR`、`WORK_DIR` 与 `MEDIA_DIR` 是任务专用变量，分别为技能、任务输出和已授权原片目录；使用实际绝对路径。首次编译即可，不将机器相关可执行文件放进 skill。
 
 ```bash
