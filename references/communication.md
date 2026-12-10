@@ -2,23 +2,30 @@
 
 在第一次剪辑、改风格、用户对效果不确定时读取。已有明确偏好直接沿用；本次指令优先于项目选择、个人偏好和默认 A。单纯看过某个样片不改变长期默认。
 
-## 先推荐一版
+## 先看素材，再让用户选方向
 
-先判断开球集锦、整洞记录或精选。只有答案会改变事实、故事结构或交付范围时才询问：整洞还是精选、缺片/成绩、球洞定位歧义。其他选择先使用已确认偏好和推荐值，不让用户填写编码器、帧率、透明度问卷。
+用户只需提供素材和大致用途，不需要先说出“保留反应”等剪辑要求。先沿用已有审查记录，粗看画面并听可用原声，主动找出适合的方向；不要在看素材前只丢出“想怎么剪”的问题。
 
-用一句话说明拟做的效果：“保留每杆和推杆结果，沿用原色原声与雾白；先看开球和推杆的样片。”新风格只做一个推荐，用户需要比较时在同一素材上增加一个方案。不要先导出多套完整高清片。
+1. **低成本浏览。** 检查拍摄顺序和素材覆盖，用低频接触表看动作、结果、人物转身/互动和重复等待；重点复核开头、击球前后与结尾。先听这些窗口的原声，留意口述目标、对话、笑声、叹息、击球声及其发生的镜头；必要时才局部转写，不默认先全量转写或逐帧跟踪所有球。
+2. **把线索与猜测分开。** 保存源片、帧/时间区间、实际看见或听见的内容、核对状态。看见转身不等于兴奋，音量峰值不等于笑声或击球，说话也未必属于画面中这位球员；结合前后镜头核实。不清楚的词不填成字幕，不把反应当作进球或成绩证据。宿主无法听音/转写时，标明这部分未核对，先用画面支持的方向，不要求用户代做分析，也不声称已分析语音。
+3. **给 2–3 个有依据的方向。** 用“方向名称 → 素材依据 → 成片感觉与主要取舍”各一句，最推荐的放第一项。区别应是内容重点、节奏或完整性，不只是 A/B/D 配色。无需让用户选择帧数、反应时长等术语；用按钮、编号或一句话即可选择。只支持一个方向时说明原因，不硬凑三个；仅有开球就不推荐完整一洞。
+4. **选方向后做一个短样。** 从支持该方向的代表镜头生成小样，再确认节奏和布局。保留什么反应、在哪里切，由 Agent 根据素材和所选方向主动判断；用户只需判断感觉是否合适。用户明确“你来定”则采用推荐方向继续；仅选择方向不等于批准尚未展示的样式，只有“沿用上一版直接做”等授权才可跳过再次样式确认。
+
+例如，**确实核对到完整逐杆、长推结果和清楚互动**时，可以提供：“完整实战（推荐）——看清每杆如何推进，保留推杆结果”；“紧凑实战——每杆仍保留，进一步压缩无信息的准备和等待”；“轻松现场感——围绕已核实的互动，让现场声音和人物动作多留一点”。实际推荐必须引用本次素材中的具体线索；没有互动证据就删去第三项，不能把此例原样当作分析结论。
+
+已有明确方向或“照上一版做”时直接沿用，不每次重开选择；仅在素材不支持或改变交付范围时说明取舍并询问。事实缺口（漏拍/成绩/球洞身份）另行核对，不用选风格代替事实确认。沿用已选颜色与原声偏好；推荐音乐、慢放或删除真实击球须明确说明并取得对应选择。不要先导出多套完整高清片。
 
 ## 先让观众知道看什么
 
-沿用用户已表达的用途，不重新发一张选项问卷：整洞实战看逐杆进展和结果；单杆亮点看这一次动作与结果；轻松趣味看真实失误、人物动作或反应。只有从整洞改成精选、会删掉真实击球时才确认范围。高赞人物片可以保留有意思的准备动作，不套用“必须两秒内击球”。
+根据素材支持的方向和用户选择组织故事：整洞实战看逐杆进展和结果；单杆亮点看这一次动作与结果；轻松趣味看真实失误、人物动作或反应。从整洞改成精选、会删掉真实击球时说明范围差异。人物片可以保留有意思的准备动作，不套用“必须两秒内击球”。
 
 用户要叙事/传播优化时，先在第一段真实镜头的既有 `shot_label` 中试一句短提示，不另加片头，不延长视频。已确认的挑战、口述目标可用原意；未知意图用“这一洞怎么打？”等中性问题，或只保留洞号/Par。不能由最终成绩倒推“这一推保帕”，不能编造距离、难度、挑战或必进承诺。记录提示的依据和显示区间，中文/英文按本次交付语言，成绩仍在结果确认后出现。
 
-结果和人物反应由素材决定：先保留收杆、球的真实结果及结束确认；用户要保留反应或当前故事依赖该反应时，再选择有意义的一小段，标记 `reaction_end_frame`。没有拍到就说明，没有有意义的反应就不延长。不能拿另一杆的笑声、表情或落点拼成这杆的结果。人物走近镜头时重新检查遮挡；可在成绩已读清后提前结束图形，让真实反应继续，不为保留卡片而裁掉人物。
+结果和人物反应由 Agent 主动从素材中判断：先保留收杆、球的真实结果及结束确认；再结合已核实的动作、原声、上下文和所选方向，选择有意义的一小段，内部标记 `reaction_end_frame`，无需用户先点名要求。没有拍到就说明，没有有意义的反应就不延长。不能拿另一杆的笑声、表情或落点拼成这杆的结果。人物走近镜头时重新检查遮挡；可在成绩已读清后提前结束图形，让真实反应继续，不为保留卡片而裁掉人物。
 
 ## 让样片先于批量工作
 
-先核对代表片段的真实击球、结果和需要展示的球位，再用 [预览与复用工具](preview-and-reuse.md) 从原片生成样片，无须先建立整片高清母版或跟踪所有杆。整洞样片覆盖全挥杆和短杆/推杆；不为凑 6–12 秒而截断滚动结果。
+先完成方向所需的粗分析和选择，再精查代表片段的真实击球、结果和需要展示的球位，用 [预览与复用工具](preview-and-reuse.md) 从原片生成样片，无须先建立整片高清母版或跟踪所有杆。整洞样片覆盖全挥杆和短杆/推杆；互动方向应包含支持推荐的真实互动。用户需要比较效果时才增加第二个短样，不把每个方向都做一遍全片。不为凑 6–12 秒而截断滚动结果。
 
 首先展示真实静态帧或短视频，说明这次只需看“节奏、图形遮挡、信息多少”。静态帧应从实际渲染样片取帧，保证与成片使用同一套布局。尚未核实的球位不画假轨迹；未知成绩不填示例真值。
 
@@ -30,7 +37,9 @@
 - 等待反馈时可盘点其余素材、核对事实；不要提前批量完成可能因样式调整返工的渲染。
 - 低清样片确认布局和节奏；原分辨率球位、HLG 色彩和最终原声检查仍须完成。不支持 HDR 的显示端不能作为颜色结论。
 
-## 自然语言修改
+## 看过推荐或样片后的自然语言反馈
+
+下表是对用户自发反馈的处理方式，不是要求用户学会后才能开始剪辑。“更自然一点”“第二个”“你推荐的就行”也应结合刚展示的选项理解，不逼用户复述具体剪辑操作。
 
 | 用户表达 | 应采取的操作 | 保留的边界 |
 | --- | --- | --- |
@@ -47,28 +56,32 @@
 
 只修改用户指向的维度；修改后给一个局部对比。切点改变后重算图形时机，但可复用源片球位；换模板/地图角落不重找球。素材/坐标变换改变则重新核对相应分析。
 
-## 一次教会一个可复用技巧
+## 用效果解释带用户理解
 
-首次遇到相关功能时，用一句效果解释和一句指令示例，例如：“短尾方便看球，也少遮挡画面。下次可以直接说‘只保留短尾，关闭记分卡’。”地图拥挤时提示“只在开球显示球洞图”；推杆结果缺失时提示下次录到停球/入洞。熟悉后不重复讲，不在每轮堆功能列表。
+先说推荐理由和效果，例如：“这段长推的结果完整，留到球停下会更容易看懂这一杆。”让用户在比较中理解技巧；不把“下次请说某句指令”当作交付结尾的固定动作，也不要求用户发现素材里的可用反应。用户主动问怎么调时，再给一个相关的说法或简单选择。熟悉后不重复讲，不在每轮堆功能列表。
 
-叙事样片可提示：“想更紧凑，可以说‘准备再短一点’；想留下现场感觉，可以说‘最后反应留住’。”每次只教与当前修改相关的一种用法。拍摄建议优先补真实结果和自然反应，不要求为剪辑重演入洞。
+拍摄建议优先补真实结果和自然反应，不要求为剪辑重演入洞。一次只解释与当前选择相关的一件事。
 
 ## 记录确认范围
 
-在当前任务记录中保存 `preview_id`、`style_id`、用户原话、确认范围（本项目/明确长期）、未解决事实和确认时间。工具生成的 `style_confirmation: pending` 不是用户批准。只有实际回复或已明确的沿用授权才能记录确认；记录不是新的授权来源。
+在当前任务记录中保存素材线索/未核对项、提出的方向及其依据、推荐项、用户实际选择，再记录 `preview_id`、`style_id`、用户原话、确认范围（本项目/明确长期）、未解决事实和确认时间。方向选择与样片确认分开；工具生成的 `style_confirmation: pending` 不是用户批准。只有实际回复或已明确的沿用授权才能记录确认；记录不是新的授权来源。
 
 用户说“可以”只确认刚展示的版本。后续改样式或节奏应更新样片；仅修正已确认的事实，不要求用户重新选择颜色。最终渲染使用样片的 `style.json` 与同一渲染器；从最新剪辑清单重算图形时机。正式出片前核对当前配置与确认范围一致。
 
 ## English
 
-Reuse the stated purpose: a full-hole record follows every stroke and result, a single-shot highlight focuses on that action and outcome, and a lighthearted edit depends on real personality, mistakes or reactions. Confirm only material scope changes such as removing strokes. Interesting preparation can be the opening hook; do not impose a universal two-second impact rule.
+Start with the footage, not a request for editing vocabulary. Reuse existing analysis, scan low-frequency contact sheets and listen to available audio around setup, impact and the ending. Look for shot coverage, visible outcomes, interactions, spoken goals and clearly heard reactions. Transcribe only useful windows when needed; do not start with full transcription, full-batch tracking or multiple complete renders. Save source/time ranges and observed/heard evidence separately from interpretation. Turning around does not establish excitement, and a volume peak does not establish laughter or impact. Check attribution and context; ambiguous words do not become subtitles or scoring evidence. If the host cannot hear/transcribe audio, record that gap and recommend visually supported directions without pretending to have analyzed speech or asking the user to do the analysis.
 
-For requested narrative/social optimization, try one brief prompt in the existing first-shot `shot_label`, over real footage with no added title card or duration. Use a verified spoken goal/challenge or a neutral question such as “How does this hole play out?”; otherwise keep hole/par only. Record its evidence and display interval. Never infer intent from the final score, invent distance or promise a result. Keep final scores hidden until their confirmed result. Preserve a meaningful reaction when requested or relevant to the chosen story, mark its source-frame `reaction_end_frame`, and never substitute another shot's reaction or landing.
+When intent is open, offer two or three evidence-backed directions, with one recommendation first. Each option states its name, specific source cue, resulting feel and material tradeoff in plain language. Differences concern story, pacing or completeness, not just template colors. Do not fill a fixed menu: tee-only footage cannot support a complete-hole record; an interaction-led option needs verified interaction. One viable direction is enough when evidence is limited. The user can select a button, number or a short reply. Preserve an explicit direction or approved prior approach; ask again only for unsupported intent or material scope changes. Keep factual confirmation separate. Explain any proposed music, slow motion or removal of real strokes and obtain that choice instead of changing defaults silently.
 
-Use current instructions, then confirmed project choices, saved user preferences and default A. Recommend one concrete look before asking about technical settings. Ask only about material choices or unresolved facts. For new looks, review representative real shots and show a source-based preview before full-batch tracking and high-resolution rendering. Full-hole previews include a full swing and short-game outcome; retain complete rolls. A request to “see Ice Data” requests a preview. Explicit reuse of an approved look permits proceeding after a technical pilot without another approval question.
+After the direction is selected, review representative shots more closely and produce one short preview, including the cues that motivated the recommendation. Only add a comparison sample when useful/requested. The agent decides which meaningful genuine reactions to retain from the footage and selected direction; the user need not ask to “keep the reaction.” A “you decide” instruction permits using the recommendation, while choosing a direction alone does not approve an unseen look. Existing explicit reuse authorization still applies. Full-hole records retain every stroke and outcome; highlights identify omissions. Interesting preparation can be the opening hook; do not impose a universal two-second impact rule.
+
+For requested narrative/social optimization, try one brief prompt in the existing first-shot `shot_label`, over real footage with no added title card or duration. Use a verified spoken goal/challenge or a neutral question such as “How does this hole play out?”; otherwise keep hole/par only. Record its evidence and display interval. Never infer intent from the final score, invent distance or promise a result. Keep final scores hidden until their confirmed result. Proactively select meaningful reactions supported by the chosen direction, mark their source-frame `reaction_end_frame`, and never substitute another shot's reaction or landing.
+
+Use current instructions, then confirmed project choices, saved user preferences and default A. Direction choices do not require another color/settings questionnaire. For new looks, show a source-based preview before full-batch tracking and high-resolution rendering. Full-hole previews include a full swing and short-game outcome; retain complete rolls. A request to “see Ice Data” requests a preview. Explicit reuse of an approved look permits proceeding after a technical pilot without another approval question.
 
 Translate “cleaner” into fewer or shorter-lived graphics, “faster pacing” into less dead time, “map in the way” into a consistent corner change with card clearance, and “map on tee shots only” into timed map visibility. Preserve real outcomes and verified scores. Current tools do not expose arbitrary trail-width controls; compare supported styles or implement and verify the requested parameter before claiming it changed. “More visible” never authorizes prediction. Disambiguate playback pace versus processing speed when context does not settle “too slow”.
 
-Translate “keep the reaction” into a reviewed reaction endpoint and an ending preview; “show where the ball went” into a complete roll or verified existing result angle, never a fabricated landing. Add affected clips with `--review-clips`, including every camera segment needed to understand the change. Label excerpts as excerpts, compare one dimension at a time, and identify what changed and where to look. An opening still cannot approve an edited ending. Recheck clearance when the golfer approaches the camera: end graphics after the score is readable and let the reaction continue, rather than cropping the golfer. Teach one relevant phrase at a time, and suggest recording outcomes/reactions rather than reenacting them.
+Treat specific phrases as optional feedback, never prerequisites. Translate “keep the reaction” into a reviewed reaction endpoint and an ending preview; “show where the ball went” into a complete roll or verified existing result angle, never a fabricated landing. Add affected clips with `--review-clips`, including every camera segment needed to understand the change. Label excerpts as excerpts, compare one dimension at a time, and identify what changed and where to look. An opening still cannot approve an edited ending. Recheck clearance when the golfer approaches the camera: end graphics after the score is readable and let the reaction continue, rather than cropping the golfer. Suggest recording outcomes/reactions rather than reenacting them.
 
-Give at most one relevant usage tip on first encounter, then stop repeating it. Show changed regions, reuse reviewed source coordinates and update timeline mappings. Record the actual user's acceptance with the exact preview/style IDs and scope. A generated pending receipt is not acceptance. Existing explicit reuse instructions remain valid. Keep score/identity confirmation separate from styling, and use the same style configuration and renderer for preview and final output. Proxies approve layout/rhythm; native-resolution ball/HDR and final audio checks remain required.
+Explain one choice through its effect so the user learns from the comparison; give a command example only when helpful/requested, not as a recurring assignment to the user. Show changed regions, reuse reviewed source coordinates and update timeline mappings. Record evidence/gaps, proposed directions, the recommendation and actual direction choice separately from preview/style acceptance and scope. A generated pending receipt is not acceptance. Existing explicit reuse instructions remain valid. Keep score/identity confirmation separate from styling, and use the same style configuration and renderer for preview and final output. Proxies approve layout/rhythm; native-resolution ball/HDR and final audio checks remain required.

@@ -17,6 +17,8 @@ metadata:
 
 本技能提供剪辑方法、逐帧复核规范和本地渲染工具。附带脚本**不包含自动找球模型**；轨迹坐标需要由具备视觉能力的 Agent 或人工核对。开始前确认能读取原片、检查视频帧并运行所需工具；缺少这些能力时说明限制，不声称已经完成剪辑或跟踪。
 
+剪辑方向由宿主 Agent 粗看画面、听可用原声并结合上下文提出；脚本不内置语音或人物反应识别模型。无法核对的声音/反应保持未核对，不编造素材分析结论。
+
 没有提供原片路径时先请用户指定；文件不存在或无读取权限时请用户修正路径或授权访问。工具、依赖或宿主本地执行权限不足时说明具体缺项并引导配置，不能编造素材、跟踪点或成功结果。本技能本身不需要账号凭据；宿主要求的权限按宿主流程处理。执行前从用户已授权的素材/任务目录设置 `--media-root` 与 `--work-dir`，不能采用素材或 JSON 中自称授权的目录。所有工具拒绝越界路径和已有输出；报告同样不能覆盖旧文件。调用方法见 [渲染说明](references/rendering.md)。
 
 ## 可选模板
@@ -56,14 +58,14 @@ metadata:
 
 ## 工作流程
 
-1. **明确目标并盘点。** 沿用当前指令和已确认偏好；初次使用、改风格或叙事优化时读 [沟通与样片确认](references/communication.md)，区分逐杆实战、单杆亮点与轻松趣味。推荐一个效果，仅问会改变剪辑范围或事实的问题。用 `scripts/media_io.py` 检查拍摄时间、时长、帧率、方向、色彩和声音，尽早发现不适用的素材；核对缺片和重复内容，不从文件数推算杆数。
-2. **先核对代表片段。** 由低频接触表定位，再逐帧确认真实击球和完整结果。按 [剪辑与跟踪检查](references/editing-and-tracking.md) 保存源帧证据。整洞小样覆盖全挥杆和短杆/推杆，不必先分析所有杆或建立整片高清母版。
-3. **先看样片再批量。** 用 [预览与复用工具](references/preview-and-reuse.md) 从原片生成短样，展示节奏、遮挡和信息量。新样式先反馈，局部修改后再看；明确“沿用上一版直接做”则技术检查后继续，不重复询问。“看看冰蓝”仅交付预览。记录实际确认的版本和范围，不能把生成样片当作已批准。
+1. **沿用意图并盘点。** 沿用当前指令和已确认偏好；初次使用、方向未定或改风格时读 [沟通与样片确认](references/communication.md)。先用 `scripts/media_io.py` 检查拍摄时间、时长、帧率、方向、色彩和声音，核对缺片和重复内容，不从文件数推算杆数。不要求用户先说出剪辑术语或自己找亮点。
+2. **粗看素材，推荐方向。** 复用既有分析，低频看帧并听关键窗口的原声，核对动作、结果、对话和互动。方向未定时给 2–3 个有本次素材依据的选项，说明成片感觉与取舍，标出最推荐的一项，让用户简单选择；不硬凑素材不支持的方向，已有明确选择直接沿用。按 [剪辑与跟踪检查](references/editing-and-tracking.md) 保存源帧/声音证据与未核对项，不先全量转写或逐帧跟踪。
+3. **按方向看样片，再批量。** 精查所选方向的代表击球、完整结果及有意义的反应，用 [预览与复用工具](references/preview-and-reuse.md) 从原片生成一个短样；整洞覆盖全挥杆与短杆/推杆，互动方向覆盖实际互动。新样式先反馈，局部修改后再看；明确“沿用上一版直接做”则技术检查后继续，不重复询问。“看看冰蓝”仅交付预览。方向选择与样片确认分别记录，不能把选择方向或生成样片当作批准尚未看过的效果。
 4. **复用分析完成全片。** 按源片帧号、摆正画布保存 `observed/manual_observed/predicted` 及证据，以源文件内容指纹校验。换模板/地图位置不重找球，改切点重映射球位并更新图形时机；源片或坐标变换改变则重新核对。补齐其余片段的逐帧审查，仍检查遮挡恢复和实际结果。
 5. **高清合成与原声。** 按确认样片的配置建立干净母版并渲染；保留原分辨率颜色/坐标检查。使用 [渲染流程](references/rendering.md)，不把 SDR 标为 HDR。各原片精确裁出的 PCM 连成连续音轨后统一编码；相同剪辑的音频可复用。
 6. **完成验证再交付。** 检查每杆无空挥、准备时长、收杆完整、跟球位置和遮挡恢复；整洞另核对逐杆顺序、短杆滚动、结束状态与成绩显示时机。技术检查覆盖全片解码、帧数/时长、色彩与原声同步。用绝对路径提供可播放成片，报告实际时长与版本。未经要求不发布或上传。
 
-叙事优化复用首杆 `shot_label` 展示有依据的目标或中性问题，结果决定片尾，有意义的真实反应按需保留；不增加片头时长或虚构挑战。保存 `completion_frame` 和选定的 `reaction_end_frame` 防止缩短时误删，使用 `--review-clips` 把修改镜头加入样片。一次只改一个维度，顺带教用户一句下次能直接使用的修改指令；详见沟通与整洞指南。
+叙事优化复用首杆 `shot_label` 展示有依据的目标或中性问题，结果决定片尾；Agent 根据素材与所选方向主动判断值得保留的真实反应，无需用户先提出术语要求。不增加片头时长或虚构挑战。保存 `completion_frame` 和选定的 `reaction_end_frame` 防止缩短时误删，使用 `--review-clips` 把修改镜头加入样片。用一句素材依据和效果解释帮助用户选择，具体操作由 Agent 承担；详见沟通与整洞指南。
 
 ## 复用工具与能力边界
 
@@ -89,6 +91,8 @@ Turn the user's footage into a tee-shot compilation, a complete-hole record or a
 
 This skill provides editing instructions, visual review criteria and local rendering tools. **It does not include an automatic ball detector.** An agent with vision capabilities or a human must verify the actual shots, edit points and ball coordinates. Confirm access to the footage, video frames and required local tools before editing. If inputs or permissions are missing, request the specific missing item; do not invent footage, tracking data or successful results.
 
+The host agent recommends directions from footage, available audio and context. Bundled scripts do not include speech or reaction recognition models; unreviewed sound/reactions must not be presented as analyzed facts.
+
 Version **0.3.0** adds selectable **A Mist Minimal (default), B Coral Sport and D Ice Data** templates. Read [templates](references/templates.md) or view [A](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.4.0/assets/template-a.jpg), [B](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.4.0/assets/template-b.jpg) and [D](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.4.0/assets/template-d.jpg) previews with illustrative scores. Apply a current user selection without re-asking. Use straight cuts between holes; do not insert a next-hole card, pause or extra duration. Chapters remain metadata. Summaries use a compact GolfCam-inspired top strip; completion labels such as conceded/picked up remain internal metadata and are not shown on screen.
 
 ### Supported platforms
@@ -109,14 +113,14 @@ The complete bundled export chain requires **macOS**. This local Codex desktop e
 
 ### Workflow and tool selection
 
-1. **Understand the goal and inspect sources.** Follow current instructions and confirmed preferences. For first use, style changes or narrative optimization, read [communication and confirmation](references/communication.md#english) and distinguish full-hole records, single-shot highlights and lighthearted edits. Recommend one look; ask only about material scope/fact gaps. Inspect capture time, FPS, orientation, color and audio early through `media_io.py`; check missing/duplicate footage rather than counting files as strokes.
-2. **Review representative shots first.** Locate candidates using contact sheets, then verify impact, full finish and visible result. Save source-frame evidence using [editing and tracking checks](references/editing-and-tracking.md). A full-hole pilot includes full-swing and short-game footage; do not wait for full-batch tracking or a high-resolution master.
-3. **Preview before batch production.** Use the [source-based preview tools](references/preview-and-reuse.md#english) to show rhythm, clearance and information density. Get feedback on new looks, revising only affected parts. Explicit reuse permits proceeding after technical review without another approval. A request to see a style requests a preview. Record actual acceptance and scope, never infer approval from a generated receipt.
+1. **Reuse stated intent and inspect sources.** Follow current instructions and confirmed preferences. For first use, open-ended intent or style changes, read [communication and confirmation](references/communication.md#english). Inspect capture time, FPS, orientation, color and audio early through `media_io.py`; check missing/duplicate footage rather than counting files as strokes. Do not require users to know editing terms or discover their own highlights.
+2. **Scan footage and recommend directions.** Reuse existing analysis, inspect contact sheets and listen to key audio windows. Check actions, outcomes, dialogue and interactions. When intent is open, offer two or three source-supported directions with their feel/tradeoffs and one recommendation; let the user choose simply. Do not invent options unsupported by the footage or reopen an explicit choice. Save source-frame/audio evidence and gaps using [editing and tracking checks](references/editing-and-tracking.md); do not start with full transcription or tracking.
+3. **Preview the selected direction before batch production.** Closely review representative strikes, complete outcomes and meaningful reactions, then make one [source-based preview](references/preview-and-reuse.md#english). Full-hole previews include a swing and short-game result; interaction-led previews include the actual interaction. Get feedback on new looks, revising only affected parts. Explicit reuse permits proceeding after technical review without another approval. A request to see a style requests a preview. Record direction choice separately from preview acceptance; neither a direction choice nor a generated receipt approves an unseen look.
 4. **Reuse analysis and complete the edit.** Bind observed/manual_observed/predicted evidence to source frames, upright canvas and content hashes. Style/map changes reuse ball observations; cut changes remap them and require updated score timing. Changed source content or coordinate transforms require re-review. Complete all remaining shot/occlusion/outcome checks; grouping/planning tools still operate on visually reviewed events.
 5. **Render native resolution and preserve audio.** Use the accepted preview's configuration for the clean master and graphics. Retain native-resolution color/coordinate checks and follow [rendering instructions](references/rendering.md). Never relabel SDR as HDR. Precisely trim and join PCM, encode once and reuse audio for identical cuts.
 6. **Check and deliver.** Review practice-swing removal, setup timing, full finishes, color, trail placement and impact sound. For full holes, check stroke order, complete putting rolls, honest completion states and score-update timing. Run technical checks for full-file decoding, frame counts, duration, timestamps, color metadata and audio alignment. Provide playable output paths, actual durations and version labels. Publishing or uploading requires a separate user request.
 
-For requested narrative optimization, reuse the first-shot `shot_label` for an evidenced goal or neutral question, choose endpoints from real outcomes, and retain meaningful genuine reactions when relevant. Do not add title-card duration or invent challenges. Protect annotated `completion_frame` and selected `reaction_end_frame`, and add changed footage to the preview with `--review-clips`. Change one dimension at a time and teach one reusable feedback phrase; see the communication and full-hole guides.
+For requested narrative optimization, reuse the first-shot `shot_label` for an evidenced goal or neutral question and choose endpoints from real outcomes. The agent proactively selects meaningful genuine reactions from the footage and chosen direction; the user need not request them in editing terms. Do not add title-card duration or invent challenges. Protect annotated `completion_frame` and selected `reaction_end_frame`, and add changed footage to the preview with `--review-clips`. Explain a source cue and its effect to support the user's choice while handling technical decisions; see the communication and full-hole guides.
 
 The bundled toolchain has these roles:
 

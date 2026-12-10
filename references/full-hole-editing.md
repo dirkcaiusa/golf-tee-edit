@@ -25,6 +25,7 @@
 
 ## 一洞到几洞的结构
 
+- 方向未定时先按 [沟通引导](communication.md) 粗看画面与可用原声，用具体素材线索推荐 2–3 个方向。结果与反应由 Agent 主动发现并结合所选方向取舍，不要求用户先点名“保留反应”。只凭画面不能确认的对话或情绪不作为推荐理由；每个方向须清楚说明是否保留每次击球。
 - 单洞：第一杆准备 → 各杆实际进展 → 最后一杆结果 → 短反应。把悬念放在实际难度与结果上；若用户要求传播版，可从救 Par、长推或障碍抉择建立问题，不能编造挑战/距离或提前泄露未发生的成绩。
 - 多洞：按已核实的实际打球顺序连接上述小章。非连续选洞保留原洞号，如 2、7、12；不能改成球场 1、2、3 洞。未知洞号可标“第 1 段”，不能冒充实际洞号。直接硬切，不插入“下一洞”标题卡、过场或额外时长；章节仅为时间索引。
 - 先用原片中的代表全挥杆和至少一段短杆/推杆做小样，保留完整结果；见 [提前样片与复用](preview-and-reuse.md)。新样式确认后再批量处理，明确沿用已有样式时技术检查后继续。不能仅拿开球验证代替整洞验证，也不必先建全片高清母版。
@@ -95,6 +96,8 @@ python3 "$SKILL_DIR/scripts/plan_holes.py" "$WORK_DIR/holes.json" "$WORK_DIR/pla
 Use this mode for one complete hole, selected holes or a front/back-nine vlog. Keep verified playing order and group clips by **hole → actual stroke → camera segment**. Preserve bad shots and recoveries in a complete-hole record. Multiple angles or a replay do not create another stroke, and clip counts do not establish a score. Use the verified scorecard for scores and penalties; leave unknown fields empty.
 
 Keep roughly one second before full swings through the finish and any available result. For chips, bunker shots and putts, retain the landing/roll through the actual stop, lip-out or hole-out. Keep a short natural reaction when useful. Do not cut a putt at the end of the putting stroke. Mark off-camera results and missing strokes; do not manufacture a landing or a hole-out. Record a concession or pickup honestly and use the confirmed scorecard rather than guessing the format's scoring rules.
+
+When direction is open, scan footage and available audio first, then offer two or three directions grounded in specific cues. The agent discovers relevant outcomes/reactions and selects them for the chosen direction without requiring the user to name them. Do not use unverified speech or inferred emotions as recommendation evidence. State whether each option retains every real stroke; see [communication](communication.md#english).
 
 Join complete hole sequences with clean cuts; never add next-hole title cards, interstitials or transition duration. Chapters are metadata only. Selected holes 2, 7 and 12 remain those holes, not course holes 1, 2 and 3. Fit duration around the action; split a long record into episodes before silently removing strokes. A highlight edit should be identified as highlights. Start with one pilot hole containing both a full swing and short-game footage.
 

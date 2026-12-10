@@ -6,6 +6,8 @@
 
 以**摆正、未裁切的源片画布**和源片帧号记录每段连续轨迹；保留 `observed/manual_observed/predicted`、证据及未知区间。中断处拆分 segment，切镜重置，不跨缺帧插值。可在 `facts` 中保留已核实的击球事件、仅开球来源的球洞匹配及其来源说明；字段不会被当成命令或额外文件授权执行。
 
+方向推荐前先做低成本画面/声音浏览，方法见 [沟通引导](communication.md)。已核实的对话、互动、结果线索也可保存到 `facts`，附源帧或时间区间、具体观察/听取内容及依据；未听取、未看清或无法归属的部分在任务记录中标为未核对。提议的方向和用户实际选择单独记录，不混成事实。脚本只保存这些记录，不识别语音、反应或替用户选方向。补充线索时保存新分析版本，原有已核实球位可直接沿用；不修改旧快照的指纹来冒充原记录。方向选择后只精查一个样片所需片段，再进入批量工作。
+
 ```json
 {
   "fps": 30,
@@ -72,6 +74,8 @@ python3 "$SKILL_DIR/scripts/analysis_cache.py" materialize "$WORK_DIR/analysis.j
 ## English
 
 Pin reviewed observations with `analysis_cache.py capture`: absolute authorized source path, integer FPS, upright uncropped canvas and consecutive source-frame segments with explicit evidence and observed/predicted states. Empty segments are allowed for sources that need no trail. The snapshot binds media metadata, PTS and source SHA-256 to an analysis ID. Reuse checks actual file contents and current authorization; it does not prove the original visual review was correct. Local caches may contain paths/GPS and must not be published with the skill.
+
+Before recommending directions, scan footage/audio at low cost. Reviewed dialogue, interaction and outcome cues may be stored in `facts` with source ranges and concrete evidence; record unheard/unclear or unattributable material as gaps in task notes. Keep proposals and actual choices separate from facts. These scripts store records; they do not recognize speech/reactions or choose directions. Save a new analysis version when adding evidence, reusing existing reviewed ball points without rewriting an old snapshot's identity. After selection, closely review only the pilot's required footage before batch work.
 
 Use `preview_edit.py` with a representative reviewed edit subset and a locally compiled `--renderer`. The commands above show the exact interface. Scorecards use the full edit's frame grid; the tool remaps intervals and result timing into the selected preview. It produces an upright 720-short-edge HLG preview directly from original sources, preserves source audio and verifies the result. Select a full swing and complete short-game result for full-hole work. Do not fabricate unreviewed ball points to accelerate a preview.
 

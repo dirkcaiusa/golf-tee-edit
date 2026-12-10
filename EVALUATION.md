@@ -131,3 +131,13 @@ English: This unreleased local update moves real-footage style previews before f
 这是同一台机器的一次冷启动和两次不同局部修订，不能据此计算普遍加速比。计时不含先前素材分析、用户等待和高清出片；回执仍为待确认，不宣称已获得用户满意或端到端十倍提升。
 
 English: The local narrative update reuses existing shot labels for evidenced goals or neutral prompts, protects optional completion/reaction markers, and includes affected clips through `--review-clips`. All 57 regression tests pass. A real 419-frame HLG excerpt preserved the same 42 reviewed ball positions, original audio and confirmed concession/score. The cold preview took 9.96 seconds; a prompt edit and a separately reviewed ending-clearance edit reused proxy/audio in 3.25 and 3.23 seconds. Decode/timing/color metadata and audio checks passed. These are individual preview runs, not end-to-end speed, virality or user-acceptance evidence; JPEG inspections verify layout/action only.
+
+## 2026-12-10：素材驱动的方向推荐（沟通流程修正）
+
+用户无需先识别反应或学习剪辑指令。入口与沟通指南改为：复用记录并粗看画面/关键原声 → 提供 2–3 个有具体素材依据的方向及一个推荐 → 用户简单选择 → 精查代表素材并看一个短样 → 确认后批量。已有明确方向直接沿用；只支持一个方向时不凑选项。反应取舍由 Agent 主动完成，方向选择与样片确认分别记录。
+
+本轮对五种情形作流程一致性审查：只说“帮我剪”时先分析再推荐；只有开球时不提完整洞；存在已核实互动时才给对应方向；无法听音时只用已核对画面；明确沿用上一版时不重复询问。同步检查中英文入口与引用指南，删除将特定反馈句式当作用户必学内容的引导。
+
+本次只改技能说明与流程，不改媒体工具。结构、链接和差异检查用于文档验证；上轮 57 项媒体回归不作为新增语音/反应识别能力的证明。语音和画面理解依赖宿主能力，未新增识别模型，也未以真实音频验证自动方向推荐准确率或端到端提速。
+
+English: The guidance now starts with lightweight footage/audio review and offers two or three source-supported directions with one recommendation before a single pilot. The agent identifies meaningful reactions; users need no editing vocabulary. Existing explicit intent is reused, insufficient evidence does not produce invented options, and direction choice remains separate from preview approval. Five intent/evidence cases were reviewed for consistency across the entry point and references. This is an instruction-only update, not a new speech/reaction model or measured recommendation-accuracy improvement.
