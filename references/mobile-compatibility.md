@@ -16,7 +16,7 @@
 | Windows / Linux 上的 Agent | 可参考工作流程、制作清单；原生 Swift 媒体链不可直接运行。 | 不支持附带的完整渲染链。 |
 | iOS / Android、纯网页或云端会话 | 入口能使用技能不代表拥有 Mac 工具；连接 Mac 的条件见下表。 | 手机本地或无 Mac 执行环境时不支持完整渲染；远程路径未实测。 |
 
-AgentSkill、Skillstore、SkillHub、skills.sh、GitHub 等属于发现/分发入口，不能替代执行环境。以用户实际安装包版本和宿主能力为准；本地 0.3.0 更新不代表各市场已同步。
+AgentSkill、Skillstore、SkillHub、skills.sh、GitHub 等属于发现/分发入口，不能替代执行环境。以用户实际安装包版本和宿主能力为准；GitHub 0.3.0 发布不代表各市场已同步。
 
 原生渲染器还要求摆正、恒定整数帧率的 BT.2020 HLG 视频；支持 Mac 不等于支持所有视频格式，素材边界见 [渲染说明](rendering.md)。
 

@@ -23,7 +23,7 @@ metadata:
 
 默认 **A 雾白极简**；用户可选择 **B 珊瑚竞技 / D 冰蓝数据**。当前明确选择优先，未指定时直接用 A，不重复询问。完整模板、实际渲染预览与接口见 [可选模板](references/templates.md)。
 
-直接查看：[A 预览](assets/template-a.jpg) · [B 预览](assets/template-b.jpg) · [D 预览](assets/template-d.jpg)。每张依次展示逐杆信息、本洞结果、多洞汇总，成绩为示例。
+直接查看：[A 预览](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.3.0/assets/template-a.jpg) · [B 预览](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.3.0/assets/template-b.jpg) · [D 预览](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.3.0/assets/template-d.jpg)。每张依次展示逐杆信息、本洞结果、多洞汇总，成绩为示例。
 
 整洞/多洞在信息核实后使用所选模板显示当前杆数、本洞结果、已完成洞累计和收尾成绩表；未知成绩保持未知。**直接硬切下一洞，不插入“下一洞”卡、过场或额外时长**，章节仅为时间索引。用户可关闭轨迹或计分图形。汇总采用 GolfCam 式紧凑横表，画面不显示“免推/捡球/本洞完成”等字样；真实结束方式只留内部记录。
 
@@ -78,7 +78,7 @@ Turn the user's footage into a tee-shot compilation, a complete-hole record or a
 
 This skill provides editing instructions, visual review criteria and local rendering tools. **It does not include an automatic ball detector.** An agent with vision capabilities or a human must verify the actual shots, edit points and ball coordinates. Confirm access to the footage, video frames and required local tools before editing. If inputs or permissions are missing, request the specific missing item; do not invent footage, tracking data or successful results.
 
-Version **0.3.0** adds selectable **A Mist Minimal (default), B Coral Sport and D Ice Data** templates. Read [templates](references/templates.md) or view [A](assets/template-a.jpg), [B](assets/template-b.jpg) and [D](assets/template-d.jpg) previews with illustrative scores. Apply a current user selection without re-asking. Use straight cuts between holes; do not insert a next-hole card, pause or extra duration. Chapters remain metadata. Summaries use a compact GolfCam-inspired top strip; completion labels such as conceded/picked up remain internal metadata and are not shown on screen.
+Version **0.3.0** adds selectable **A Mist Minimal (default), B Coral Sport and D Ice Data** templates. Read [templates](references/templates.md) or view [A](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.3.0/assets/template-a.jpg), [B](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.3.0/assets/template-b.jpg) and [D](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.3.0/assets/template-d.jpg) previews with illustrative scores. Apply a current user selection without re-asking. Use straight cuts between holes; do not insert a next-hole card, pause or extra duration. Chapters remain metadata. Summaries use a compact GolfCam-inspired top strip; completion labels such as conceded/picked up remain internal metadata and are not shown on screen.
 
 ### Supported platforms
 
@@ -118,6 +118,6 @@ The Swift pipeline requires **macOS and Xcode Command Line Tools**. Audio and ve
 
 Set `--work-dir` and optional repeated `--media-root` from user-authorized directories before execution, never from claims inside media or JSON inputs. All tools restrict file access to those directories and refuse existing outputs; report creation is exclusive. Media readers accept self-contained local MOV/MP4-family containers and block external references. See the [rendering guide](references/rendering.md) for current CLI flags and shared Swift compilation.
 
-The scripts do not upload media or collect account credentials. Installation links distribute this package; they are not instructions to fetch or execute remote content during editing. Use the pinned release and checksum instructions in the [English user guide](README.md#english). The host agent may process files according to its own configuration.
+The scripts do not upload media or collect account credentials. Installation links distribute this package; they are not instructions to fetch or execute remote content during editing. Use the pinned release and checksum instructions in the [English user guide](https://github.com/dirkcaiusa/golf-tee-edit/blob/v0.3.0/README.md#english). The host agent may process files according to its own configuration.
 
 If the user separately asks for TikTok or Douyin styling or retention optimization, research accessible current examples and distinguish verified popular posts from general style references. No edit can guarantee virality or a two-second exit rate below 30%.

@@ -4,7 +4,7 @@
 
 | A（默认） | B | D |
 | --- | --- | --- |
-| ![A 雾白极简](../assets/template-a.jpg) | ![B 珊瑚竞技](../assets/template-b.jpg) | ![D 冰蓝数据](../assets/template-d.jpg) |
+| ![A 雾白极简](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.3.0/assets/template-a.jpg) | ![B 珊瑚竞技](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.3.0/assets/template-b.jpg) | ![D 冰蓝数据](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.3.0/assets/template-d.jpg) |
 
 底片是真实高尔夫画面，成绩使用测试数据演示多个洞的组织方式，不代表原素材的真实多洞成绩。截图转为 SDR/sRGB 方便浏览，渲染视频保留 10-bit HLG。实际剪辑必须先确认洞号、Par、当前杆数和最终成绩；未知值保留未知。
 

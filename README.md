@@ -1,6 +1,6 @@
 # Golf Tee Edit · 高尔夫开球与整洞剪辑
 
-作者 **dirkcaiusa** · **0.3.0 本地开发版** · [MIT](LICENSE)
+作者 **dirkcaiusa** · **0.3.0** · [MIT](LICENSE)
 
 [English guide](#english) · [中文说明](#能做什么)
 
@@ -10,7 +10,7 @@
 
 ## 新模板（0.3.0）
 
-默认 **A 雾白极简**，可选 **B 珊瑚竞技 / D 冰蓝数据**。选择同时应用于轨迹、逐杆卡、洞进度和收尾成绩表。多洞直接硬切，**不插入“下一洞”过场**。见 [模板预览与调用](references/templates.md)、[豆包移动端可用性](references/mobile-compatibility.md)。本节是本地开发版；下方固定公开下载链接仍指向已发布的 0.2.2，不代表新模板已公开上线。
+默认 **A 雾白极简**，可选 **B 珊瑚竞技 / D 冰蓝数据**。选择同时应用于轨迹、逐杆卡、洞进度和收尾成绩表。多洞直接硬切，**不插入“下一洞”过场**。见 [模板预览与调用](references/templates.md)、[豆包移动端可用性](references/mobile-compatibility.md)。v0.3.0 安装包包含这些模板；各市场审核与同步状态以对应页面为准。
 
 > 用 golf-tee-edit 剪辑这几个洞，默认 A；也可以指定“模板 B / D”。保留原色原声，不加下一洞过场，成绩只按核实信息显示。
 
@@ -56,21 +56,21 @@ Agent 需要能够读取本地视频、查看视频帧、执行命令并保存�
 
 ## 安装与调用
 
-推荐使用固定的 [v0.2.2 发布包](https://github.com/dirkcaiusa/golf-tee-edit/releases/tag/v0.2.2)，下载 `golf-tee-edit-0.2.2-standard.zip` 与 `SHA256SUMS`，先校验再解压安装：
+推荐使用固定的 [v0.3.0 发布包](https://github.com/dirkcaiusa/golf-tee-edit/releases/tag/v0.3.0)，下载 `golf-tee-edit-0.3.0-standard.zip` 与 `SHA256SUMS`，先校验再解压安装：
 
 ```bash
-awk '$2 == "golf-tee-edit-0.2.2-standard.zip" {print}' SHA256SUMS | shasum -a 256 -c -
+awk '$2 == "golf-tee-edit-0.3.0-standard.zip" {print}' SHA256SUMS | shasum -a 256 -c -
 ```
 
-发布者是 `dirkcaiusa`；源码对应 Git 标签 `v0.2.2`。校验确认下载字节与作者发布内容一致，不等于独立安全背书。GitHub 和 npm 链接用于显式安装/升级，剪辑时不会从这些地址下载或执行远程指令。
+发布者是 `dirkcaiusa`；源码对应 Git 标签 `v0.3.0`。校验确认下载字节与作者发布内容一致，不等于独立安全背书。GitHub 和 npm 链接用于显式安装/升级，剪辑时不会从这些地址下载或执行远程指令。
 
 也可通过通用 `skills` CLI 安装（需要 Node.js 22.20 或更新版本）：
 
 ```bash
-npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.2.2 --skill golf-tee-edit
+npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.3.0 --skill golf-tee-edit
 ```
 
-命令会让你选择安装到哪个 Agent。仅查看仓库中的技能可用 `npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.2.2 --list`。该命令固定安装包版本；升级时明确选择新发布标签。市场收录和安全审核状态以对应页面为准。
+命令会让你选择安装到哪个 Agent。仅查看仓库中的技能可用 `npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.3.0 --list`。该命令固定安装包版本；升级时明确选择新发布标签。市场收录和安全审核状态以对应页面为准。
 
 下载 [Releases](https://github.com/dirkcaiusa/golf-tee-edit/releases) 的标准技能包，解压出 `golf-tee-edit` 文件夹，放入所用 Agent 的 skills 目录。例如：
 
@@ -114,7 +114,7 @@ GitHub Release 可下载不代表腾讯或豆包市场已审核上架；市场�
 
 ## English
 
-**Golf Tee Edit 0.3.0 local development · by dirkcaiusa · [MIT license](LICENSE)**
+**Golf Tee Edit 0.3.0 · by dirkcaiusa · [MIT license](LICENSE)**
 
 Turn long golf tee-shot recordings into an edit that keeps the real swings, their full finishes and the original on-course sound. Export a clean version and, if wanted, a matching version with a short, fading ball trail in the selected template.
 
@@ -149,13 +149,13 @@ The bundled export chain needs **macOS**. This local Codex desktop environment h
 
 ### Install and start
 
-For a reproducible install, download `golf-tee-edit-0.2.2-standard.zip` and `SHA256SUMS` from [release v0.2.2](https://github.com/dirkcaiusa/golf-tee-edit/releases/tag/v0.2.2), then verify before extracting:
+For a reproducible install, download `golf-tee-edit-0.3.0-standard.zip` and `SHA256SUMS` from [release v0.3.0](https://github.com/dirkcaiusa/golf-tee-edit/releases/tag/v0.3.0), then verify before extracting:
 
 ```bash
-awk '$2 == "golf-tee-edit-0.2.2-standard.zip" {print}' SHA256SUMS | shasum -a 256 -c -
+awk '$2 == "golf-tee-edit-0.3.0-standard.zip" {print}' SHA256SUMS | shasum -a 256 -c -
 ```
 
-The publisher is `dirkcaiusa`; source is pinned to Git tag `v0.2.2`. Checksums establish consistency with the publisher's bytes, not independent security approval. GitHub/npm links are distribution options used only for an explicitly requested install/update, not runtime-loaded editing instructions.
+The publisher is `dirkcaiusa`; source is pinned to Git tag `v0.3.0`. Checksums establish consistency with the publisher's bytes, not independent security approval. GitHub/npm links are distribution options used only for an explicitly requested install/update, not runtime-loaded editing instructions.
 
 From AgentSkill, use the install command shown on the listing:
 
@@ -166,7 +166,7 @@ From AgentSkill, use the install command shown on the listing:
 Alternatively, use the `skills` CLI with Node.js 22.20 or newer and select your target agent:
 
 ```bash
-npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.2.2 --skill golf-tee-edit
+npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.3.0 --skill golf-tee-edit
 ```
 
 You can also download the standard package from [GitHub Releases](https://github.com/dirkcaiusa/golf-tee-edit/releases), extract the `golf-tee-edit` folder into your host's skills directory, then reload its skill discovery. For example, Codex can use `~/.codex/skills/golf-tee-edit/`. Installation alone does not establish that a host can read videos, inspect frames or execute the local tools.
@@ -226,6 +226,6 @@ Source files stay in their original location. Outputs and intermediate files rem
 The skill is released under **MIT**, allowing reuse, modification and commercial use while retaining the copyright and license notice. Author: **dirkcaiusa**. A GitHub release or installation does not imply that every marketplace has approved the listing.
 
 
-### Selectable templates and mobile execution (0.3.0 local development)
+### Selectable templates and mobile execution (0.3.0)
 
-Use A by default, or select B/D with `--template`. Full-hole edits support current-hole cards, completed-hole totals, nearby-hole progress and final summaries. Cut directly between holes without a next-hole interstitial. See [templates](references/templates.md) and [mobile compatibility](references/mobile-compatibility.md). The bundled renderer still needs macOS; Doubao mobile is a possible control surface for a connected Mac, not a verified native phone export path. Existing public 0.2.2 download links do not contain these local additions.
+Use A by default, or select B/D with `--template`. Full-hole edits support current-hole cards, completed-hole totals, nearby-hole progress and final summaries. Cut directly between holes without a next-hole interstitial. See [templates](references/templates.md) and [mobile compatibility](references/mobile-compatibility.md). The bundled renderer still needs macOS; Doubao mobile is a possible control surface for a connected Mac, not a verified native phone export path. The v0.3.0 packages include these templates; marketplace review and synchronization are separate.
