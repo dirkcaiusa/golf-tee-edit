@@ -54,6 +54,30 @@ class PreviewReuseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'content changed'):
             load_cache(path, self.scope)
 
+    def test_foreground_masks_follow_source_frames_when_cuts_change(self):
+        polygon = [[10, 20], [30, 20], [30, 40], [10, 40]]
+        self.points[1]['occlusion_polygons'] = [polygon]
+        self.points[3]['occlusion_polygons'] = [polygon]
+        first = materialize(self.cache, self.edit, self.scope)[1][0]
+        changed = copy.deepcopy(self.edit)
+        changed['clips'][0].update(start_frame=6, impact_frame=6)
+        second = materialize(self.cache, changed, self.scope)[1][0]
+        self.assertEqual(first['occlusions'], [dict(time=1/30, polygons=[polygon]), dict(time=3/30, polygons=[polygon])])
+        self.assertEqual(second['occlusions'], [dict(time=1/30, polygons=[polygon])])
+        self.assertEqual(second['points'], first['points'][2:])
+        unmasked = copy.deepcopy(self.cache)
+        for point in unmasked['sources'][0]['segments'][0]:
+            point.pop('occlusion_polygons', None)
+        self.assertNotIn('occlusions', materialize(unmasked, self.edit, self.scope)[1][0])
+
+    def test_foreground_masks_reject_invalid_geometry(self):
+        for polygons in (None, 'polygon', [[[1, 2], [3, 4]]], [[[1, 2], [3, 4], [160.1, 5]]],
+                         [[[1, 2], [3, 4], [5, float('nan')]]], [[[1, 2], [3, 4], [True, 5]]]):
+            data = copy.deepcopy(self.cache)
+            data['sources'][0]['segments'][0][0]['occlusion_polygons'] = polygons
+            with self.subTest(polygons=polygons), self.assertRaisesRegex(ValueError, 'Occlusion'):
+                validate_review(data, self.scope)
+
     def test_cache_cannot_self_authorize_source_roots_or_tamper_records(self):
         path = self.write_cache()
         with self.assertRaises(ValueError):
@@ -84,6 +108,84 @@ class PreviewReuseTests(unittest.TestCase):
         self.assertEqual(len(traces), 2)
         self.assertEqual([len(t['points']) for t in traces], [2, 2])
         self.assertAlmostEqual(traces[1]['start'], 7/30)
+        self.assertEqual([t['clip_end'] for t in traces], [6/30, 12/30])
+
+    def test_club_and_ball_reuse_independent_observations_and_masks(self):
+        self.edit['clips'][0]['kind'] = 'tee'
+        club = copy.deepcopy(self.points)
+        for p in club:
+            p['x'] += 30
+        club[1]['occlusion_polygons'] = [[[10, 20], [30, 20], [30, 40]]]
+        self.cache['sources'][0]['club_segments'] = [club]
+        validate_review(self.cache, self.scope)
+        _, traces, tracking = materialize(self.cache, self.edit, self.scope)
+        self.assertEqual({t.get('kind', 'ball') for t in traces}, {'ball', 'club'})
+        by_kind = {t.get('kind', 'ball'): t for t in traces}
+        self.assertEqual(by_kind['club']['start'], by_kind['ball']['start'])
+        self.assertEqual(by_kind['club']['points'][0][0] - by_kind['ball']['points'][0][0], 30)
+        self.assertEqual(by_kind['club']['occlusions'][0]['time'], 1/30)
+        self.assertEqual(len(tracking['club_points']), 5)
+        self.assertEqual(len(tracking['points']), 5)
+
+    def test_foreground_masks_remap_through_hold_without_adding_tracking_points(self):
+        polygon = [[10,20],[30,20],[30,40]]
+        self.points[1]['occlusion_polygons'] = [polygon]
+        masks = [dict(frame=f, polygons=[polygon], evidence='reviewed source foreground') for f in [5,10,12]]
+        self.cache['sources'][0]['foreground_masks'] = masks
+        validate_review(self.cache, self.scope)
+        _, traces, tracking = materialize(self.cache, self.edit, self.scope)
+        self.assertEqual([p['frame'] for p in tracking['points']], list(range(4,9)))
+        self.assertEqual([m['time'] for m in traces[0]['occlusions']], [1/30,6/30])
+        self.assertEqual(len(traces[0]['occlusions'][0]['polygons']), 2)
+        self.assertEqual(traces[0]['points'], [[p['x'],p['y']] for p in self.points])
+        for bad in [None, masks[:1]*2, [dict(masks[0], frame=-1)],
+                    [dict(masks[0], evidence='')], [dict(masks[0], polygons=[[[161,0],[1,1],[2,1]]])]]:
+            changed = copy.deepcopy(self.cache); changed['sources'][0]['foreground_masks'] = bad
+            with self.subTest(masks=bad), self.assertRaises(ValueError):
+                validate_review(changed, self.scope)
+
+    def test_putts_skip_both_trails_and_club_requires_reviewed_shot_kind(self):
+        self.cache['sources'][0]['club_segments'] = [copy.deepcopy(self.points)]
+        with self.assertRaisesRegex(ValueError, 'kind'):
+            materialize(self.cache, self.edit, self.scope)
+        self.edit['clips'][0]['kind'] = 'putt'
+        _, traces, tracking = materialize(self.cache, self.edit, self.scope)
+        self.assertEqual(traces, [])
+        self.assertEqual(tracking['points'], [])
+        self.assertEqual(tracking['club_points'], [])
+        self.edit['clips'][0]['kind'] = 'chip'
+        self.assertEqual(len(materialize(self.cache, self.edit, self.scope)[1]), 2)
+
+    def test_club_gaps_and_predictions_cannot_be_silently_filled(self):
+        self.edit['clips'][0]['kind'] = 'recovery'
+        self.cache['sources'][0]['club_segments'] = [copy.deepcopy(self.points)]
+        self.cache['sources'][0]['club_segments'][0][0]['x'] = 160
+        with self.assertRaisesRegex(ValueError, 'coordinates'):
+            validate_review(self.cache, self.scope)
+        self.cache['sources'][0]['club_segments'] = [copy.deepcopy(self.points[:2] + self.points[3:])]
+        with self.assertRaisesRegex(ValueError, 'split gaps'):
+            validate_review(self.cache, self.scope)
+        self.cache['sources'][0]['club_segments'] = [copy.deepcopy(self.points[:2]), copy.deepcopy(self.points[3:])]
+        self.cache['sources'][0]['club_segments'][1][0]['state'] = 'predicted'
+        with self.assertRaisesRegex(ValueError, 'authorization'):
+            materialize(self.cache, self.edit, self.scope)
+        with self.assertRaisesRegex(ValueError, 'authorization'):
+            materialize(self.cache, self.edit, self.scope, True)
+        _, traces, tracking = materialize(self.cache, self.edit, self.scope, True, True)
+        self.assertEqual(len([t for t in traces if t.get('kind') == 'club']), 2)
+        self.assertEqual(tracking['club_points'][2]['state'], 'predicted')
+
+    def test_missing_club_coverage_is_reported_and_unknown_kinds_fail(self):
+        self.edit['clips'][0]['kind'] = 'chip'
+        self.assertEqual(materialize(self.cache, self.edit, self.scope)[2]['missing_club_clips'], [1])
+        self.cache['sources'][0]['club_segments'] = [copy.deepcopy(self.points[:2])]
+        self.edit['clips'][0].update(start_frame=5, impact_frame=5)
+        _, traces, tracking = materialize(self.cache, self.edit, self.scope)
+        self.assertEqual(tracking['missing_club_clips'], [1])
+        self.assertFalse(any(t.get('kind') == 'club' for t in traces))
+        self.edit['clips'][0]['kind'] = 'unreviewed'
+        with self.assertRaisesRegex(ValueError, 'kind'):
+            materialize(self.cache, self.edit, self.scope)
 
     def test_invalid_review_and_cut_inputs(self):
         for field, value in [('frame', -1), ('frame', True), ('x', float('nan')), ('y', 240),
@@ -179,17 +281,21 @@ class PreviewPipelineTests(unittest.TestCase):
             binary = root / 'render_c'
             subprocess.run(['swiftc', '-O', '-parse-as-library', str(SCRIPTS / 'media_scope.swift'),
                 str(SCRIPTS / 'overlay_styles.swift'), str(SCRIPTS / 'render_c.swift'), '-o', str(binary)], check=True, capture_output=True)
-            review = dict(fps=30, sources=[dict(source_path=str(source), canvas=[160,240], segments=[] )])
+            ball = [dict(frame=f, x=100+f, y=160-f*5, state='manual_observed', evidence='synthetic test fixture') for f in range(3, 11)]
+            club = [dict(frame=f, x=20+f*4, y=90-f*3, state='manual_observed', evidence='synthetic test fixture') for f in range(3, 11)]
+            review = dict(fps=30, sources=[dict(source_path=str(source), canvas=[160,240], segments=[ball], club_segments=[club])])
             write_json(root / 'analysis.json', capture(review, FileScope(root)))
-            edit = dict(fps=30, clips=[dict(source_path=str(source), start_frame=3, end_frame_exclusive=12),
-                                      dict(source_path=str(source), start_frame=15, end_frame_exclusive=27)])
+            edit = dict(fps=30, clips=[dict(source_path=str(source), start_frame=3, end_frame_exclusive=12, kind='tee'),
+                                      dict(source_path=str(source), start_frame=15, end_frame_exclusive=27, kind='putt')])
             write_json(root / 'edit.json', edit)
-            def run(name, style, previous=None):
+            def run(name, style, previous=None, trajectory=None):
                 command = [sys.executable, str(SCRIPTS / 'preview_edit.py'), str(root / 'edit.json'),
                     str(root / 'analysis.json'), str(root / name), '--renderer', str(binary),
                     '--template', style, '--short-edge', '160', '--clips', '1', '--review-clips', '2', '--work-dir', str(root)]
                 if previous:
                     command += ['--reuse', str(root / previous / 'preview.json')]
+                if trajectory:
+                    command += ['--trajectory-style', str(trajectory)]
                 result = subprocess.run(command, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 report = json.loads((root / name / 'preview.json').read_text())
@@ -203,6 +309,16 @@ class PreviewPipelineTests(unittest.TestCase):
             self.assertTrue(changed_style['proxy_reused'])
             self.assertEqual(first['proxy'], changed_style['proxy'])
             self.assertNotEqual(first['style_id'], changed_style['style_id'])
+            custom = json.loads((root / 'style' / 'trajectory-style.json').read_text())
+            custom['ball'].update(tail_color='#FF5500', width_px=18)
+            write_json(root / 'custom.json', custom)
+            changed_trace = run('trajectory', 'D', 'style', root / 'custom.json')
+            self.assertTrue(changed_trace['proxy_reused'])
+            self.assertEqual(first['analysis_id'], changed_trace['analysis_id'])
+            self.assertEqual(changed_trace['club_points_reused'], 8)
+            self.assertEqual(changed_trace['missing_club_clips'], [])
+            self.assertNotEqual(changed_style['style_id'], changed_trace['style_id'])
+            self.assertNotEqual(fingerprint(root / 'style' / 'styled.mov'), fingerprint(root / 'trajectory' / 'styled.mov'))
             edit['clips'][0]['start_frame'] = 0
             (root / 'edit.json').write_text(json.dumps(edit))
             changed_cut = run('cut', 'D', 'style')

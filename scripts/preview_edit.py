@@ -125,9 +125,11 @@ def main():
     parser.add_argument('--clips', help='Reviewed representative clips, e.g. 1,4; default: all supplied cuts.')
     parser.add_argument('--review-clips', help='Also include these changed clips, e.g. 4 for a revised ending; preserve playing order.')
     parser.add_argument('--template', choices=('A', 'B', 'D'), default='A')
+    parser.add_argument('--trajectory-style', type=Path, help='Reviewed ball/club colors, width and tail JSON; independent of scorecard template.')
     parser.add_argument('--short-edge', type=int, default=720)
     parser.add_argument('--reuse', type=Path, help='Previous preview.json; reuse matching proxy and original audio.')
     parser.add_argument('--allow-predicted', action='store_true')
+    parser.add_argument('--allow-predicted-club', action='store_true')
     add_scope_arguments(parser)
     args = parser.parse_args()
     started = time.perf_counter()
@@ -137,7 +139,7 @@ def main():
     original = json.loads(scope.input(args.edit).read_text())
     selected, spans, total, selected_numbers = select_clips(original, args.clips, args.review_clips)
     cache = load_cache(args.analysis, scope)
-    edit, traces, tracking = materialize(cache, selected, scope, args.allow_predicted)
+    edit, traces, tracking = materialize(cache, selected, scope, args.allow_predicted, args.allow_predicted_club)
     width, height = geometry(cache, edit, tracking['canvas'], args.short_edge)
     cards = json.loads(scope.input(args.scorecards).read_text()) if args.scorecards else []
     selected_cards = remap_cards(cards, spans, total)
@@ -173,8 +175,11 @@ def main():
         for name, filename in [('video', 'proxy.mov'), ('pcm', 'original.f32'), ('audio_video', 'proxy-audio.mov')]:
             path = output / filename
             proxy[name] = dict(path=str(path), sha256=fingerprint(path))
+    trajectory_flags = ['--trajectory-style', scope.input(args.trajectory_style)] if args.trajectory_style else []
     rendered = run('render', [renderer, proxy['video']['path'], output / 'traces.json', output / 'styled.mov',
-        edit['fps'], *tracking['canvas'], output / 'scorecards.json', '--template', args.template, *flags])
+        edit['fps'], *tracking['canvas'], output / 'scorecards.json', '--template', args.template, *trajectory_flags, *flags])
+    trajectory_style = json.loads(next(line.split(': ', 1)[1] for line in rendered.splitlines() if line.startswith('Trajectory style: ')))
+    write_json(output / 'trajectory-style.json', trajectory_style)
     regions = json.loads(next(line.split(': ', 1)[1] for line in rendered.splitlines() if line.startswith('Overlay regions: ')))
     write_json(output / 'overlay-regions.json', regions)
     run('mux', ['ffmpeg', '-v', 'error', '-n', *MEDIA_INPUT, '-i', output / 'styled.mov',
@@ -183,13 +188,14 @@ def main():
     run('verify', [sys.executable, SCRIPTS / 'verify_export.py', output / 'edit.json', proxy['video']['path'],
         proxy['pcm']['path'], output / 'preview.mov', output / 'verification.json',
         '--exclude-regions', output / 'overlay-regions.json', *flags])
-    style = dict(template=args.template, canvas=tracking['canvas'], scorecards=cards,
+    style = dict(template=args.template, canvas=tracking['canvas'], scorecards=cards, trajectory=trajectory_style,
                  renderer_sha256=fingerprint(renderer))
     write_json(output / 'style.json', style)
     report = dict(purpose='style_preview', style_confirmation='pending', style_id=digest(style),
         selected_clip_numbers=selected_numbers,
         preview_id=digest(dict(style=style, edit=edit, analysis_id=cache['analysis_id'])),
         analysis_id=cache['analysis_id'], points_reused=len(tracking['points']),
+        club_points_reused=len(tracking['club_points']), missing_club_clips=tracking['missing_club_clips'],
         proxy_reused=hit, proxy=proxy, stages=stages, seconds=time.perf_counter() - started,
         preview=str(output / 'preview.mov'), style=str(output / 'style.json'),
         frames=tracking['total_frames'], fps=edit['fps'], width=width, height=height,
