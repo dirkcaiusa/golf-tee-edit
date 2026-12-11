@@ -1,6 +1,6 @@
 # Evaluation record
 
-## Version 0.5.0 — 11 December 2026
+## Version 0.5.1 — 11 December 2026
 
 The accepted real-footage example contains six cuts, 727 frames, 24.233333 seconds, 30 FPS, 2160×3840, 10-bit BT.2020 HLG. Its four non-putts carry ball and full-swing clubhead trails; two putts do not. The previously confirmed score and original audio were retained. The user accepted the smoother result before requesting this release.
 
@@ -23,3 +23,5 @@ The reviewed cache retained 158 manual clubhead observations and 101 ball points
 ## Remaining limits
 
 Visual recognition, recommendations and tracing depend on the agent/human reviewing actual footage. No automatic ball, clubhead, speech or reaction detector is bundled. Technical tests do not validate measured shot distance, landing points, scoring inference, audience reach or every camera/lighting condition. Other Mac hosts, WorkBuddy and Doubao have not each completed an end-to-end editing trial. Installing a package is separate from successful export; marketplace submission, review and public indexing must be reported separately.
+
+Version 0.5.1 adds the paired English example metadata required by the live WorkBuddy uploader. It makes no runtime changes relative to the accepted 0.5.0 source; the unreleased 0.5.0 Git tag is retained unchanged.

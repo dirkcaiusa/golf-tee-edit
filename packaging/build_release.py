@@ -60,7 +60,11 @@ def main():
                 display_name=ZH, display_name_en=EN,
                 description_zh=DESCRIPTION_ZH, description_en=DESCRIPTION_EN,
                 version=VERSION, author=BASE["metadata"]["author"],
-                examples_zh=PROMPTS[:3],
+                examples_zh=PROMPTS[:3], examples_en=[
+                    "Review this golf footage, recommend an editing direction, and show a smooth white dual-trail preview before rendering the complete hole after confirmation.",
+                    "Reuse the accepted style and reviewed analysis for the complete film; retain visible backswing, downswing and follow-through clubhead paths on non-putts, and skip trails on putts.",
+                    "Change the ball trail to orange while keeping scorecards and the hole diagram; show a short preview of the changed area first.",
+                ],
             )
         elif target == "skillhub":
             meta.update(

@@ -21,6 +21,9 @@ class WorkBuddyPackageTests(unittest.TestCase):
         self.assertLess(package.stat().st_size, 3 * 1024 * 1024)
         with zipfile.ZipFile(package) as archive:
             names = archive.namelist()
+            header = yaml.safe_load(archive.read("golf-tee-edit/SKILL.md").decode().split("---", 2)[1])
+            self.assertEqual(len(header["examples_zh"]), len(header["examples_en"]))
+            self.assertGreater(len(header["examples_zh"]), 0)
             self.assertTrue(all(len(Path(name).parts) <= 3 for name in names), "WorkBuddy rejects nested subdirectories")
             self.assertEqual(len([name for name in names if name.endswith(".jpg")]), 6)
             for path in ("scripts/tee_hole_map.py", "references/tee-location-and-maps.md", "assets/hole-map-d.jpg",

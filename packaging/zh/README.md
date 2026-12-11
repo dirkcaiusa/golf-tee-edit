@@ -1,24 +1,24 @@
 # 高尔夫开球与整洞剪辑
 
-作者 **dirkcaiusa** · **0.5.0** · [MIT](LICENSE)
+作者 **dirkcaiusa** · **0.5.1** · [MIT](LICENSE)
 
 把高尔夫开球原片整理成原色原声的集锦：按拍摄时间排序、去掉空挥、保留正式起杆前约一秒到完整收杆，并可合成所选模板的渐隐球迹与完整挥杆杆头轨迹。
 
 **0.2.0 新增完整洞与多洞剪辑、辅助自动分洞及记分卡渲染。** Agent 先核对正式击球与场景，工具再按拍摄时间和击球事件分组，生成剪辑清单与章节；长推保留到结果，成绩按已确认的信息显示。详见 [整洞指南](references/full-hole-editing.md)、[分洞与记分卡](references/scorecards-and-grouping.md)。
 
-## 0.5.0 更新
+## 0.5.1 更新
 
 先根据素材推荐方向，确认短样后再出片；复用已审查跟踪、代理与原声。非推杆默认完整挥杆杆头轨迹和球迹，使用有界去抖、连续弧线、渐细尾端，保留 2 秒历史、停留 0.8 秒并用 0.7 秒淡出。支持独立配色，推杆跳过双轨迹。整洞默认计杆卡，球洞图贯穿本洞，影响关键内容时按已核对区间隐藏。
 
 ## 计杆卡模板
 
-默认 **A 雾白极简**，可选 **B 珊瑚竞技 / D 冰蓝数据**。A/B/D 用于计杆卡；球迹与杆头轨迹独立配色。多洞直接硬切，**不插入“下一洞”过场**。见 [模板预览与调用](references/templates.md)、[豆包移动端可用性](references/mobile-compatibility.md)。v0.5.0 安装包包含这些模板；各市场审核与同步状态以对应页面为准。
+默认 **A 雾白极简**，可选 **B 珊瑚竞技 / D 冰蓝数据**。A/B/D 用于计杆卡；球迹与杆头轨迹独立配色。多洞直接硬切，**不插入“下一洞”过场**。见 [模板预览与调用](references/templates.md)、[豆包移动端可用性](references/mobile-compatibility.md)。v0.5.1 安装包包含这些模板；各市场审核与同步状态以对应页面为准。
 
 > 用 golf-tee-edit 剪辑这几个洞，默认 A；也可以指定“模板 B / D”。保留原色原声，不加下一洞过场，成绩只按核实信息显示。
 
 ## 实际渲染预览
 
-**0.5.0 新增开球定位与球洞简图：** 只读取已核实开球原片的位置，明确匹配球场和球洞后直接制作；缺少 GPS、相邻发球区难区分或地图资料不足时才向用户确认。简图默认右上角，可改左上；同一洞内固定位置。匹配器使用本地 OSM 数据，不用攻果岭或推杆位置补推洞号。见 [使用与边界](references/tee-location-and-maps.md)。
+**0.5.1 新增开球定位与球洞简图：** 只读取已核实开球原片的位置，明确匹配球场和球洞后直接制作；缺少 GPS、相邻发球区难区分或地图资料不足时才向用户确认。简图默认右上角，可改左上；同一洞内固定位置。匹配器使用本地 OSM 数据，不用攻果岭或推杆位置补推洞号。见 [使用与边界](references/tee-location-and-maps.md)。
 
 [![D 冰蓝数据与真实球洞图](assets/hole-map-d.jpg)](assets/hole-map-d.jpg)
 
@@ -65,21 +65,21 @@ Agent 需要能够读取本地视频、查看视频帧、执行命令并保存�
 
 ## 安装与调用
 
-推荐使用固定的 [v0.5.0 发布包](https://github.com/dirkcaiusa/golf-tee-edit/releases/tag/v0.5.0)，下载 `golf-tee-edit-0.5.0-skillhub.zip` 与 `SHA256SUMS`，先校验再解压安装：
+推荐使用固定的 [v0.5.1 发布包](https://github.com/dirkcaiusa/golf-tee-edit/releases/tag/v0.5.1)，下载 `golf-tee-edit-0.5.1-skillhub.zip` 与 `SHA256SUMS`，先校验再解压安装：
 
 ```bash
-awk '$2 == "golf-tee-edit-0.5.0-skillhub.zip" {print}' SHA256SUMS | shasum -a 256 -c -
+awk '$2 == "golf-tee-edit-0.5.1-skillhub.zip" {print}' SHA256SUMS | shasum -a 256 -c -
 ```
 
-发布者是 `dirkcaiusa`；源码对应 Git 标签 `v0.5.0`。校验确认下载字节与作者发布内容一致，不等于独立安全背书。GitHub 和 npm 链接用于显式安装/升级，剪辑时不会从这些地址下载或执行远程指令。
+发布者是 `dirkcaiusa`；源码对应 Git 标签 `v0.5.1`。校验确认下载字节与作者发布内容一致，不等于独立安全背书。GitHub 和 npm 链接用于显式安装/升级，剪辑时不会从这些地址下载或执行远程指令。
 
 也可通过通用 `skills` CLI 安装（需要 Node.js 22.20 或更新版本）：
 
 ```bash
-npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.5.0 --skill golf-tee-edit
+npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.5.1 --skill golf-tee-edit
 ```
 
-命令会让你选择安装到哪个 Agent。仅查看仓库中的技能可用 `npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.5.0 --list`。该命令固定安装包版本；升级时明确选择新发布标签。市场收录和安全审核状态以对应页面为准。
+命令会让你选择安装到哪个 Agent。仅查看仓库中的技能可用 `npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.5.1 --list`。该命令固定安装包版本；升级时明确选择新发布标签。市场收录和安全审核状态以对应页面为准。
 
 下载 [Releases](https://github.com/dirkcaiusa/golf-tee-edit/releases) 的标准技能包，解压出 `golf-tee-edit` 文件夹，放入所用 Agent 的 skills 目录。例如：
 
@@ -120,3 +120,5 @@ npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.5.0 --
 实际检查结果和待验证项见 [评测记录](EVALUATION.md)，本地文件处理方式见 [隐私说明](PRIVACY.md)。
 
 GitHub Release 可下载不代表腾讯或豆包市场已审核上架；市场状态以各平台的实际回执为准。
+
+WorkBuddy 额外保留平台必填的英文名称、简介及一一对应的英文示例元数据；正文和参考说明保持中文。

@@ -1,6 +1,6 @@
 # Golf Tee Edit
 
-**Version 0.5.0 · dirkcaiusa · [MIT](LICENSE)**
+**Version 0.5.1 · dirkcaiusa · [MIT](LICENSE)**
 
 Turn golf footage into tee-shot highlights, complete-hole records or multi-hole edits while preserving the original framing, speed, color and on-course sound. This is an agent workflow with local tools: it requires visual review and does not bundle automatic ball/clubhead detection.
 
@@ -16,16 +16,16 @@ The footage still determines the actual motion and result. Unknown scores stay u
 
 ## Install and try
 
-Download `golf-tee-edit-0.5.0-standard.zip` and `SHA256SUMS` from [release v0.5.0](https://github.com/dirkcaiusa/golf-tee-edit/releases/tag/v0.5.0). Verify the checksum, then extract the `golf-tee-edit` folder into your host's skills directory (for example `~/.codex/skills/`). Reload skill discovery.
+Download `golf-tee-edit-0.5.1-standard.zip` and `SHA256SUMS` from [release v0.5.1](https://github.com/dirkcaiusa/golf-tee-edit/releases/tag/v0.5.1). Verify the checksum, then extract the `golf-tee-edit` folder into your host's skills directory (for example `~/.codex/skills/`). Reload skill discovery.
 
 ```bash
-awk '$2 == "golf-tee-edit-0.5.0-standard.zip" {print}' SHA256SUMS | shasum -a 256 -c -
+awk '$2 == "golf-tee-edit-0.5.1-standard.zip" {print}' SHA256SUMS | shasum -a 256 -c -
 ```
 
 Alternatively, with a compatible Node.js installation:
 
 ```bash
-npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.5.0 --skill golf-tee-edit
+npx skills@1.10.1 add https://github.com/dirkcaiusa/golf-tee-edit/tree/v0.5.1 --skill golf-tee-edit
 ```
 
 > Use golf-tee-edit on these local videos. Suggest a suitable editing direction, show me a short white-trail preview, then render the full hole after I confirm. Preserve each real stroke and putting result, original color and sound. Ask about any unresolved score or missing stroke.
@@ -44,6 +44,6 @@ All tools use user-authorized local directories and refuse existing outputs. Scr
 
 The accepted smoothing example is a six-shot, 24.233333-second 2160×3840 HLG film. Full decode and all six source-audio alignment checks passed, with zero detected delay; reviewed crops show smoother bends and tapered tails. Regression tests cover geometry, retention, masking, reuse, templates, file boundaries and packaging. See [evaluation](EVALUATION.md) for limits; one example does not establish general detection accuracy or a tenfold workflow speedup.
 
-`python3 packaging/build_release.py` builds reproducible ZIPs and SHA-256 checksums. The standard package is English; WorkBuddy, SkillHub and both Doubao layouts use Chinese documentation from `packaging/zh`. Runtime scripts are byte-identical. Package publication, marketplace review and indexing are separate states. Private source footage, full films, analysis caches and machine-specific binaries are excluded.
+`python3 packaging/build_release.py` builds reproducible ZIPs and SHA-256 checksums. The standard package is English; WorkBuddy, SkillHub and both Doubao layouts use Chinese documentation from `packaging/zh`. Runtime scripts are byte-identical. WorkBuddy additionally requires paired English metadata examples; its user instructions remain Chinese. Package publication, marketplace review and indexing are separate states. Private source footage, full films, analysis caches and machine-specific binaries are excluded.
 
 [Chinese guide](packaging/zh/README.md). Chinese package instructions are build inputs, not a second discoverable skill.

@@ -8,7 +8,7 @@
 | B 珊瑚竞技 | 黑白底与珊瑚数字块 |
 | D 冰蓝数据 | 深灰分栏、冰蓝细线、等宽数字 |
 
-当前三栏样式：[A/B/D 实拍对照](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.5.0/assets/scorecards-three-column.jpg)，使用本次已确认的同洞杆数与结果；不显示阶段说明，球洞图全程保留。截图为 SDR 浏览版，视频仍保留 HLG。
+当前三栏样式：[A/B/D 实拍对照](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.5.1/assets/scorecards-three-column.jpg)，使用本次已确认的同洞杆数与结果；不显示阶段说明，球洞图全程保留。截图为 SDR 浏览版，视频仍保留 HLG。
 
 v0.4.0 历史排版预览：[A](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.4.0/assets/template-a.jpg) · [B](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.4.0/assets/template-b.jpg) · [D](https://raw.githubusercontent.com/dirkcaiusa/golf-tee-edit/v0.4.0/assets/template-d.jpg)。这些历史截图使用示例成绩，不代表画面里的真实多洞成绩。
 

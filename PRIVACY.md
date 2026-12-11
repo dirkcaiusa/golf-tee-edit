@@ -1,6 +1,6 @@
 # Privacy notice
 
-Author: dirkcaiusa. Version: 0.5.0. Updated: 11 December 2026.
+Author: dirkcaiusa. Version: 0.5.1. Updated: 11 December 2026.
 
 This notice describes the open-source skill and its bundled scripts, not the separate policies of Codex, WorkBuddy, Doubao, GitHub or another host.
 
